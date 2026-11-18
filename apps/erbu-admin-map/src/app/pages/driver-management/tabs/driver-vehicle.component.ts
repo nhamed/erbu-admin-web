@@ -31,6 +31,7 @@ import {
     MatSnackBarModule,
   ],
   templateUrl: './driver-vehicle.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverVehicleComponent implements OnInit {

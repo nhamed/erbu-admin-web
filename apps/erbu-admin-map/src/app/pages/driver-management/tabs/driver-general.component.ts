@@ -9,6 +9,7 @@ import { DriverDetail } from '../driver-management.service';
   standalone: true,
   imports: [CommonModule, MatIconModule, MatDividerModule],
   templateUrl: './driver-general.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverGeneralComponent {

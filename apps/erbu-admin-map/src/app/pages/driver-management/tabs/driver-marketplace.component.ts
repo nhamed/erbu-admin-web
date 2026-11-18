@@ -20,6 +20,7 @@ import { DriverManagementService, MarketplaceEntry, MarketplaceStatus } from '..
   standalone: true,
   imports: [CommonModule, MatIconModule, MatProgressSpinnerModule, MatSnackBarModule],
   templateUrl: './driver-marketplace.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverMarketplaceComponent implements OnInit {

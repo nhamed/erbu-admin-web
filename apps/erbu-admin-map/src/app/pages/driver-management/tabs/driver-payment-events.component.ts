@@ -27,6 +27,7 @@ import { DriverManagementService, PaymentEvent, PaymentEventType } from '../driv
     MatSnackBarModule,
   ],
   templateUrl: './driver-payment-events.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverPaymentEventsComponent implements OnInit {

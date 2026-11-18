@@ -27,6 +27,7 @@ import { DriverManagementService, TariffAssignment } from '../driver-management.
     MatSnackBarModule,
   ],
   templateUrl: './driver-tariff.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverTariffComponent implements OnInit {

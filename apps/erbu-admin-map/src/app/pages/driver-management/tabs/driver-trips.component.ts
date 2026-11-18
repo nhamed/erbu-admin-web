@@ -27,6 +27,7 @@ import { DriverManagementService, DriverTrip, TripStatus } from '../driver-manag
     MatSnackBarModule,
   ],
   templateUrl: './driver-trips.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverTripsComponent implements OnInit {

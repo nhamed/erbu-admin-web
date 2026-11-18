@@ -27,6 +27,7 @@ import { DriverManagementService, Invoice, InvoiceStatus } from '../driver-manag
     MatSnackBarModule,
   ],
   templateUrl: './driver-invoices.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverInvoicesComponent implements OnInit {

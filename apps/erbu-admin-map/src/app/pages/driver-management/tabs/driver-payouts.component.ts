@@ -29,6 +29,7 @@ import { DriverManagementService, Payout, PayoutStatus } from '../driver-managem
     MatSnackBarModule,
   ],
   templateUrl: './driver-payouts.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverPayoutsComponent implements OnInit {

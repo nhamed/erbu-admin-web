@@ -25,6 +25,7 @@ import { DriverManagementService, DriverCreation, OnboardingStep } from '../driv
     MatSnackBarModule,
   ],
   templateUrl: './driver-creation.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverCreationComponent implements OnInit {

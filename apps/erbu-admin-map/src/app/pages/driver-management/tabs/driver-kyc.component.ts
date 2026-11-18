@@ -34,6 +34,7 @@ import {
     MatSnackBarModule,
   ],
   templateUrl: './driver-kyc.component.html',
+  styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DriverKycComponent implements OnInit {
