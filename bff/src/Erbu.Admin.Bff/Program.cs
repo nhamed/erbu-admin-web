@@ -8,6 +8,12 @@ using Yarp.ReverseProxy.Transforms.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// DEV-SEC-SECRETS-HYGIENE-AUDIT-1118-001 — a development bypass secret is refused at startup, whatever the environment: the bypass
+// is removed, a leftover key must fail loudly instead of being silently ignored.
+if (!string.IsNullOrEmpty(builder.Configuration["Auth:DevSecret"]))
+    throw new InvalidOperationException(
+        "Auth:DevSecret est configuré : le contournement d'authentification de développement est supprimé — retirez cette clé (connexion réelle obligatoire).");
+
 // ---- Auth: OIDC JWT from EdgeGateway / AuthIdentityService ----
 var authSection = builder.Configuration.GetSection("Auth");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -38,18 +44,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+// DEV-SEC-SECRETS-HYGIENE-AUDIT-1118-001 / owner's decision « au strict » (15/09) — no environment opens the admin surface:
+// in Development the policies accepted anyone and a proxy transform signed an admin identity on every relayed request
+// (with a secret committed in appsettings.Development.json and as a code default). An operator signs in for real; YARP
+// forwards their own Authorization header.
 builder.Services.AddAuthorization(o =>
 {
-    if (builder.Environment.IsDevelopment())
-    {
-        o.AddPolicy("RequireAdmin", p => p.RequireAssertion(_ => true));
-        o.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
-            .RequireAssertion(_ => true).Build();
-    }
-    else
-    {
-        o.AddPolicy("RequireAdmin", p => p.RequireClaim("role", "Admin", "Operator"));
-    }
+    o.AddPolicy("RequireAdmin", p => p.RequireClaim("role", "Admin", "Operator"));
 });
 
 // ---- Admin key provider (server-side only, never exposed to browser) ----
@@ -57,7 +58,6 @@ builder.Services.AddSingleton<AdminKeyProvider>();
 
 // ---- YARP reverse proxy transforms ----
 builder.Services.AddSingleton<ITransformProvider, AdminKeyTransformProvider>();
-builder.Services.AddSingleton<ITransformProvider, DevBypassTransformProvider>();
 builder.Services
     .AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
@@ -76,6 +76,10 @@ builder.Services.AddCors(o =>
 });
 
 var app = builder.Build();
+
+// DEV-SEC-SECRETS-HYGIENE-AUDIT-1118-001 — Secrets:GeoSearchAdminKey is no longer in Git (user-secrets in development,
+// Secrets__GeoSearchAdminKey elsewhere): its absence stops the start here, not at the first admin search.
+_ = app.Services.GetRequiredService<AdminKeyProvider>();
 
 // ---- Middleware pipeline ----
 app.UseCorrelationId();
