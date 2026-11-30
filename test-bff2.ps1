@@ -25,7 +25,7 @@ function Test-Bff($name, $path, $method) {
     Write-Output ""
 }
 
-# Routes that go through Gateway (Hybrid auth mode accepts DevBypass)
+# Protected routes that go through Gateway
 Write-Output "=== GATEWAY-ROUTED ENDPOINTS ==="
 
 # Auth admin routes (Gateway has specific routes)

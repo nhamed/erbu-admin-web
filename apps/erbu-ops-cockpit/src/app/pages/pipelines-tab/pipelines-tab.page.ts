@@ -49,6 +49,7 @@ import {
   PipelineName,
   PipelineSessionConfig,
   PipelineFrameworkConfig,
+  SimulatorAuthMode,
   OrchestratorState,
 } from './pipelines-tab.service';
 
@@ -111,7 +112,7 @@ interface PipelineCardState {
   cfgDefaultBranch: string;
   cfgGatewayBaseUrl: string;
   cfgSimulatorMode: string;
-  cfgSimulatorAuthMode: string;
+  cfgSimulatorAuthMode: SimulatorAuthMode;
   cfgIntervalMinutes: number;
   cfgSshHost: string;
   cfgFilePath: string;

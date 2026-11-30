@@ -59,11 +59,17 @@ export interface PipelineFrameworkConfig {
   defaultBranch: string;
   gatewayBaseUrl: string;
   simulatorMode: string;
-  simulatorAuthMode: string;
+  simulatorAuthMode: SimulatorAuthMode;
   intervalMinutes: number;
   heavyChecksEveryNthCycle: number;
   sshHost: string;
 }
+
+export type SimulatorAuthMode = 'Oidc';
+
+type PipelineFrameworkConfigResponse = Omit<PipelineFrameworkConfig, 'simulatorAuthMode'> & {
+  simulatorAuthMode: string;
+};
 
 export type PipelineStatusFilter = PipelineStatus | 'All';
 
@@ -285,7 +291,7 @@ export class PipelinesService {
   }
 
   getFrameworkConfig(pipelineName: string): Observable<PipelineFrameworkConfig> {
-    return this.http.get<PipelineFrameworkConfig>(`${this.baseUrl}/${pipelineName}/config`).pipe(
+    return this.http.get<PipelineFrameworkConfigResponse>(`${this.baseUrl}/${pipelineName}/config`).pipe(
       catchError(() =>
         of({
           autoCommit: true,
@@ -301,6 +307,16 @@ export class PipelinesService {
           sshHost: 'root@85.10.199.206',
         }),
       ),
+      map(config => {
+        if (config.simulatorAuthMode !== 'Oidc') {
+          throw new Error('Invalid simulator authentication mode received from pipeline config.');
+        }
+
+        return {
+          ...config,
+          simulatorAuthMode: config.simulatorAuthMode,
+        };
+      }),
     );
   }
 

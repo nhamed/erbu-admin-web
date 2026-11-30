@@ -1,12 +1,15 @@
 using Erbu.Admin.Bff.Auth;
 using Erbu.Admin.Bff.Hubs;
 using Erbu.Admin.Bff.Middleware;
+using Erbu.Admin.Bff.Security;
 using Erbu.Admin.Bff.Transforms;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Yarp.ReverseProxy.Transforms.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
+
+ForbiddenDevelopmentAuthenticationConfigurationGuard.ThrowIfConfigured(builder.Configuration);
 
 // ---- Auth: OIDC JWT from EdgeGateway / AuthIdentityService ----
 var authSection = builder.Configuration.GetSection("Auth");
@@ -57,7 +60,6 @@ builder.Services.AddSingleton<AdminKeyProvider>();
 
 // ---- YARP reverse proxy transforms ----
 builder.Services.AddSingleton<ITransformProvider, AdminKeyTransformProvider>();
-builder.Services.AddSingleton<ITransformProvider, DevBypassTransformProvider>();
 builder.Services
     .AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
@@ -109,3 +111,5 @@ app.MapFallbackToFile("/cockpit/{**slug}", "cockpit/index.html");
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
+public partial class Program;

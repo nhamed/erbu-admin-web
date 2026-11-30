@@ -58,7 +58,7 @@ vitest.config.*.timestamp*
 .nx/migrate-runs
 
 # .NET build outputs of the BFF, and the Angular build that bff/copy-dist.ps1 copies into it (regenerated, never source)
-bff/src/Erbu.Admin.Bff/bin/
-bff/src/Erbu.Admin.Bff/obj/
+bff/**/bin/
+bff/**/obj/
 bff/src/Erbu.Admin.Bff/wwwroot/
 .vs/
