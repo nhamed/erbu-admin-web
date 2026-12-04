@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   afterNextRender,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, formatNumber, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
@@ -186,14 +186,11 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
   ): string {
     switch (format) {
       case 'currency':
-        return value.toLocaleString('en', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }) + ' ' + (currency ?? '');
+        return formatNumber(value, 'en-US', '1.2-2') + ' ' + (currency ?? '');
       case 'percent':
         return value.toFixed(1) + '%';
       default:
-        return value.toLocaleString();
+        return formatNumber(value, 'en-US');
     }
   }
 

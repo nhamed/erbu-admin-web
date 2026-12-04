@@ -79,7 +79,7 @@
             </span>
           </td>
           <td class="cell-mono">{{ user.loginCount }}</td>
-          <td class="cell-mono">{{ user.lastLoginAt ?? '--' }}</td>
+          <td class="cell-mono">{{ (user.lastLoginAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? '--' }}</td>
           <td class="cell-mono">{{ user.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
         </tr>
       } @empty {

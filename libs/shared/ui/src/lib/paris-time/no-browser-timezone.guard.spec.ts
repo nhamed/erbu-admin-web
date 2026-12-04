@@ -1,12 +1,15 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
+import {
+  NUMBER_TO_LOCALE_STRING,
+  scanSource,
+  Violation,
+} from './no-browser-timezone.guard';
 
 /**
- * Structure guard (DEV-DEFECT-20261204-ADMINWEB-DATES-BROWSER-TIMEZONE-001):
- * no date or hour of the admin web is read in the browser's timezone. Every
- * display goes through the Europe/Paris gate (`paris-time.ts`: `formatParis`,
- * `| parisDate`). Scans every `.ts` / `.html` of `apps/` and `libs/` except the
- * gate itself and the spec files (which quote the forbidden forms on purpose).
+ * Structure guard (DEV-DEFECT-20261204-ADMINWEB-DATES-BROWSER-TIMEZONE-001), rules in
+ * `no-browser-timezone.guard.ts`. Scans every `.ts` / `.html` of `apps/` and `libs/`
+ * except the gate folder and the spec files (which quote the forbidden forms on purpose).
  */
 function findRepoRoot(): string {
   // vitest runs from the workspace root (nx) or from the project root: climb to nx.json.
@@ -28,139 +31,6 @@ const SKIPPED_DIRS = new Set([
   'coverage',
   'tmp',
 ]);
-
-/**
- * `toLocaleString()` on a NUMBER (thousands separator of a count or an amount)
- * reads no clock: the only justified exception. Key = file, value = the exact
- * receivers (all typed `number`). A stale entry fails the guard too.
- */
-const NUMBER_TO_LOCALE_STRING: Record<string, readonly string[]> = {
-  'apps/erbu-admin-map/src/app/pages/auth-management/tabs/diagnostics.component.ts':
-    [
-      'd.totalUsers',
-      'd.activeTokenCount',
-      'd.activeBanCount',
-      'd.failedLoginLast24h',
-    ],
-  'apps/erbu-admin-map/src/app/pages/geostudio/modules/collections/collections.component.html':
-    ['detail.stats.documentCount', 'item.cardinality'],
-  'apps/erbu-admin-map/src/app/pages/geostudio/modules/feature-store/feature-store.component.html':
-    ['feature.rowCount'],
-  'apps/erbu-admin-map/src/app/pages/geostudio/modules/feature-store/feature-store.component.ts':
-    ['s.distinctCount', 's.nullCount', 's.totalCount'],
-  // formatValue(value: number, …): currency and count branches.
-  'apps/erbu-admin-map/src/app/pages/payment-monitor/payment-monitor.page.ts': [
-    'value',
-  ],
-  'apps/erbu-admin-map/src/app/pages/pricing-management/pricing-management.page.html':
-    ['test.totalTrips'],
-  'apps/erbu-admin-map/src/app/pages/services-dashboard/services-dashboard.page.ts':
-    ['p.totalRequests'],
-  'apps/erbu-admin-map/src/app/pages/trip-management/trip-management.page.html':
-    ['s.totalTrips', 's.completedTrips', 's.totalRevenue'],
-  // formatValue(value: number, …): count branch.
-  'apps/erbu-ops-cockpit/src/app/pages/trip-health-tab/trip-health-tab.page.ts':
-    ['value'],
-};
-
-interface Rule {
-  id: string;
-  pattern: RegExp;
-  why: string;
-  htmlOnly?: boolean;
-}
-
-const RULES: readonly Rule[] = [
-  {
-    id: 'date-pipe',
-    pattern: /\|\s*date\b(?=\s*(?::|\)|\}\}|\||$))/g,
-    why: 'Angular `date` pipe reads the browser zone (an IANA `timezone` is ignored): use `| parisDate`',
-  },
-  {
-    id: 'to-locale-date-time-string',
-    pattern: /\.toLocale(?:Date|Time)String\s*\(/g,
-    why: 'reads the browser zone: use `formatParis(value, pattern)`',
-  },
-  {
-    id: 'intl-date-time-format',
-    pattern: /\bIntl\s*\.\s*DateTimeFormat\b/g,
-    why: 'a date formatter outside the gate: use `formatParis(value, pattern)`',
-  },
-  {
-    id: 'angular-date-api',
-    pattern:
-      /\bDATE_PIPE_DEFAULT_OPTIONS\b|\bDatePipe\b|import\s*\{[^}]*\bformatDate\b[^}]*\}\s*from\s*'@angular\/common'/g,
-    why: 'Angular date API with a browser or fixed-offset zone: use the Paris gate',
-  },
-  {
-    id: 'local-calendar-field',
-    pattern:
-      /\.(?:get|set)(?:FullYear|Month|Date|Hours|Minutes|Seconds|Milliseconds)\s*\(|\.getDay\s*\(|\.getTimezoneOffset\s*\(/g,
-    why: 'a calendar field in the browser zone: use `formatParis(value, pattern)`',
-  },
-  {
-    id: 'utc-day-from-iso-string',
-    pattern:
-      /toISOString\s*\(\s*\)\s*\.\s*(?:slice|substring|substr|split)\s*\(/g,
-    why: "the UTC day is not the Paris day: use `formatParis(value, 'yyyy-MM-dd')`",
-  },
-  {
-    id: 'raw-timestamp-interpolation',
-    pattern: /\{\{\s*[A-Za-z_][\w.!?()]*?(?:At|[tT]imestamp)(?:\(\))?\s*\}\}/g,
-    why: 'a raw ISO instant shows the UTC wall-clock: pipe it through `| parisDate`',
-    htmlOnly: true,
-  },
-];
-
-const TO_LOCALE_STRING = /([\w.!?()[\]]+)\.toLocaleString\s*\(/g;
-
-export interface Violation {
-  file: string;
-  line: number;
-  rule: string;
-  text: string;
-}
-
-/** The violations of one source file ([file] relative to the repository root, `/` separators). */
-export function scanSource(
-  file: string,
-  content: string,
-  usedAllowances?: Set<string>,
-): Violation[] {
-  const violations: Violation[] = [];
-  const isHtml = file.endsWith('.html');
-  const allowed = NUMBER_TO_LOCALE_STRING[file] ?? [];
-  content.split(/\r?\n/).forEach((text, index) => {
-    for (const rule of RULES) {
-      if (rule.htmlOnly && !isHtml) continue;
-      rule.pattern.lastIndex = 0;
-      if (rule.pattern.test(text)) {
-        violations.push({
-          file,
-          line: index + 1,
-          rule: rule.id,
-          text: text.trim(),
-        });
-      }
-    }
-    TO_LOCALE_STRING.lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = TO_LOCALE_STRING.exec(text)) !== null) {
-      const receiver = m[1];
-      if (allowed.includes(receiver)) {
-        usedAllowances?.add(`${file}::${receiver}`);
-      } else {
-        violations.push({
-          file,
-          line: index + 1,
-          rule: 'to-locale-string',
-          text: text.trim(),
-        });
-      }
-    }
-  });
-  return violations;
-}
 
 function sourceFiles(dir: string): string[] {
   const found: string[] = [];
@@ -201,7 +71,7 @@ describe('structure guard — no date read in the browser timezone (apps/ and li
     expect(scanned).toBeGreaterThan(300);
   });
 
-  it('has no `| date`, toLocale*String, Intl.DateTimeFormat, DatePipe, local calendar field or raw instant outside the Paris gate', () => {
+  it('has no date shown in the browser zone or raw (ISO / UTC) outside the Paris gate', () => {
     const { violations } = scanRepository();
     expect(
       violations.map((v) => `${v.file}:${v.line} [${v.rule}] ${v.text}`),
@@ -223,20 +93,23 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
   const rulesOf = (file: string, text: string) =>
     scanSource(file, text).map((v) => v.rule);
 
-  it('catches the Angular date pipe in every spelling', () => {
+  it('catches the Angular date pipe in every spelling, also split over lines', () => {
     expect(
       rulesOf(html, "{{ row.createdAt | date: 'yyyy-MM-dd HH:mm' }}"),
-    ).toEqual(['date-pipe']);
-    expect(rulesOf(html, "{{ row.createdAt | date:'medium' }}")).toEqual([
+    ).toEqual(['date-pipe', 'raw-date-display']);
+    expect(rulesOf(html, "{{ row.createdAt | date:'medium' }}")).toContain(
       'date-pipe',
-    ]);
-    expect(rulesOf(html, '{{ row.createdAt | date }}')).toEqual(['date-pipe']);
+    );
+    expect(rulesOf(html, '{{ row.createdAt | date }}')).toContain('date-pipe');
     expect(rulesOf(html, "{{ a ? (a | date: 'HH:mm') : '--' }}")).toEqual([
       'date-pipe',
     ]);
     expect(rulesOf(ts, "template: `{{ d | date:'short' }}`")).toEqual([
       'date-pipe',
     ]);
+    expect(rulesOf(html, "{{ row.createdAt\n   | date:'short' }}")).toContain(
+      'date-pipe',
+    );
   });
 
   it('catches toLocale*String on dates and on any receiver outside the number allowlist', () => {
@@ -257,6 +130,17 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
     ).toEqual(['to-locale-string']);
   });
 
+  it('no generic receiver in the number allowlist: `value` reused for a Date is caught', () => {
+    expect(
+      rulesOf(
+        'apps/erbu-admin-map/src/app/pages/payment-monitor/payment-monitor.page.ts',
+        'const value = new Date(iso); return value.toLocaleString();',
+      ),
+    ).toEqual(['to-locale-string']);
+    const receivers = Object.values(NUMBER_TO_LOCALE_STRING).flat();
+    expect(receivers.filter((r) => !r.includes('.'))).toEqual([]);
+  });
+
   it('lets the justified number receivers through, in their own file only', () => {
     const file =
       'apps/erbu-admin-map/src/app/pages/auth-management/tabs/diagnostics.component.ts';
@@ -268,7 +152,30 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
     ).toEqual(['to-locale-string']);
   });
 
-  it('catches Intl.DateTimeFormat, DatePipe, DATE_PIPE_DEFAULT_OPTIONS and formatDate from @angular/common', () => {
+  it('catches a Date turned into text: toString, toDateString, toTimeString, toUTCString, ${…}, String(…), concatenation, Date()', () => {
+    expect(rulesOf(ts, 'label = new Date(iso).toString();')).toEqual([
+      'date-as-text',
+    ]);
+    expect(
+      rulesOf(ts, 'label = new Date(Number(n) / 1e6).toString();'),
+    ).toEqual(['date-as-text']);
+    expect(rulesOf(ts, 'label = d.toTimeString();')).toEqual(['date-as-text']);
+    expect(rulesOf(ts, 'label = d.toDateString();')).toEqual(['date-as-text']);
+    expect(rulesOf(ts, 'label = d.toUTCString();')).toEqual(['date-as-text']);
+    expect(rulesOf(ts, 'label = `${new Date()}`;')).toEqual(['date-as-text']);
+    expect(rulesOf(ts, 'label = String(new Date(ms));')).toEqual([
+      'date-as-text',
+    ]);
+    expect(rulesOf(ts, "label = 'at ' + new Date();")).toEqual([
+      'date-as-text',
+    ]);
+    expect(rulesOf(ts, 'label = Date();')).toEqual(['date-as-text']);
+    expect(
+      rulesOf(ts, 'const t = new Date(); const n = Date.now(); x.toString();'),
+    ).toEqual([]);
+  });
+
+  it('catches Intl.DateTimeFormat and the Angular date API, multi-line and namespace imports included', () => {
     expect(
       rulesOf(ts, "new Intl.DateTimeFormat('fr-FR', { hour: '2-digit' })"),
     ).toEqual(['intl-date-time-format']);
@@ -284,18 +191,41 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
     expect(
       rulesOf(ts, "import { formatDate } from '@angular/common';"),
     ).toEqual(['angular-date-api']);
+    expect(
+      rulesOf(
+        ts,
+        "import {\n  CommonModule,\n  formatDate,\n} from '@angular/common';",
+      ),
+    ).toEqual(['angular-date-api']);
+    expect(
+      rulesOf(
+        ts,
+        "import * as ng from '@angular/common';\nconst s = ng.formatDate(d, 'short', 'en-US');",
+      ),
+    ).toEqual(['angular-date-api', 'angular-date-api']);
+    expect(rulesOf(ts, 'return this.formatDate(row.createdAt);')).toEqual([]);
+    expect(
+      rulesOf(
+        ts,
+        "import { CommonModule, formatNumber } from '@angular/common';",
+      ),
+    ).toEqual([]);
   });
 
-  it('catches local calendar fields and the UTC day cut from an ISO string', () => {
+  it('catches calendar fields (local and UTC) and the UTC day cut from an ISO string', () => {
     expect(rulesOf(ts, 'const h = new Date().getHours();')).toEqual([
-      'local-calendar-field',
+      'calendar-field',
     ]);
     expect(rulesOf(ts, 'now.setMinutes(now.getMinutes() + 30);')).toEqual([
-      'local-calendar-field',
+      'calendar-field',
+      'calendar-field',
     ]);
-    expect(rulesOf(ts, 'd.getDay() === 0')).toEqual(['local-calendar-field']);
+    expect(rulesOf(ts, 'd.getDay() === 0')).toEqual(['calendar-field']);
     expect(rulesOf(ts, 'new Date().getTimezoneOffset()')).toEqual([
-      'local-calendar-field',
+      'calendar-field',
+    ]);
+    expect(rulesOf(ts, 'const h = d.getUTCHours();')).toEqual([
+      'calendar-field',
     ]);
     expect(rulesOf(ts, "new Date().toISOString().split('T')[0]")).toEqual([
       'utc-day-from-iso-string',
@@ -303,28 +233,64 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
     expect(rulesOf(ts, 'new Date().toISOString().slice(0, 10)')).toEqual([
       'utc-day-from-iso-string',
     ]);
-    expect(rulesOf(ts, 'getUTCHours(); toISOString()')).toEqual([]);
-  });
-
-  it('catches a raw instant interpolated in a template, not one piped through the gate', () => {
-    expect(rulesOf(html, '<td>{{ trip.requestedAt }}</td>')).toEqual([
-      'raw-timestamp-interpolation',
-    ]);
-    expect(rulesOf(html, '<span>{{ event.timestamp }}</span>')).toEqual([
-      'raw-timestamp-interpolation',
-    ]);
-    expect(rulesOf(html, '<span>{{ stats().lastUpdatedAt() }}</span>')).toEqual(
-      ['raw-timestamp-interpolation'],
-    );
     expect(
-      rulesOf(
-        html,
-        "<td>{{ trip.requestedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>",
-      ),
+      rulesOf(ts, 'body.at = new Date().toISOString(); d.getTime();'),
     ).toEqual([]);
   });
 
-  it('accepts the gate forms', () => {
+  it('catches an instant displayed raw: alone, behind ?? or ||, in a ternary branch, concatenated, piped elsewhere', () => {
+    expect(rulesOf(html, '<td>{{ trip.requestedAt }}</td>')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(
+      rulesOf(html, "<td>{{ ban.expiresAt ?? 'Permanent' }}</td>"),
+    ).toEqual(['raw-date-display']);
+    expect(rulesOf(html, "<td>{{ user.lastLoginAt || '--' }}</td>")).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, "<td>{{ ok ? row.startedAt : '--' }}</td>")).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, "<td>{{ ok ? '--' : row.startedAt }}</td>")).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, "<p>{{ 'Since ' + user.createdAt }}</p>")).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, '<td>{{ row.createdAt | slice:0:10 }}</td>')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, '<span>{{ event.timestamp }}</span>')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, '<span>{{ stats().lastUpdatedAt() }}</span>')).toEqual(
+      ['raw-date-display'],
+    );
+    expect(
+      rulesOf(html, '<span>{{ svc.selectedJob()!.createdAt }}</span>'),
+    ).toEqual(['raw-date-display']);
+    expect(rulesOf(html, '<span>{{ node.lastSeen }}</span>')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, 'locked until {{ user.lockedUntil }}')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(rulesOf(html, '{{ rule.validFrom }}')).toEqual(['raw-date-display']);
+    expect(rulesOf(html, '{{ row.createdAt\n }}')).toEqual([
+      'raw-date-display',
+    ]);
+  });
+
+  it('catches an instant displayed raw in an inline template of a .ts component', () => {
+    expect(rulesOf(ts, 'template: `<td>{{ row.createdAt }}</td>`')).toEqual([
+      'raw-date-display',
+    ]);
+    expect(
+      rulesOf(ts, "template: `<td>{{ row.createdAt ?? '--' }}</td>`"),
+    ).toEqual(['raw-date-display']);
+  });
+
+  it('accepts the gate forms and the non-display uses of an instant', () => {
     expect(
       rulesOf(html, "{{ row.createdAt | parisDate: 'yyyy-MM-dd HH:mm' }}"),
     ).toEqual([]);
@@ -332,8 +298,33 @@ describe('structure guard — self-test (each rule catches its form, the gate fo
       rulesOf(html, "{{ c.lastAuditAt | parisDate:'mediumDate' }}"),
     ).toEqual([]);
     expect(
+      rulesOf(
+        html,
+        "{{ (ban.expiresAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? 'Permanent' }}",
+      ),
+    ).toEqual([]);
+    expect(
+      rulesOf(
+        html,
+        "{{ x.lastRunAt ? (x.lastRunAt | parisDate: 'HH:mm') : 'Never' }}",
+      ),
+    ).toEqual([]);
+    expect(rulesOf(html, '{{ formatDate(backup.createdAt) }}')).toEqual([]);
+    expect(
+      rulesOf(html, "{{ sortBy === 'createdAt' ? 'asc' : 'desc' }}"),
+    ).toEqual([]);
+    expect(rulesOf(html, '{{ timestamps.length }} points')).toEqual([]);
+    expect(
       rulesOf(ts, "this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));"),
     ).toEqual([]);
     expect(rulesOf(html, '{{ dateRange | json }}')).toEqual([]);
+  });
+
+  it('catches an ECharts time axis left in the browser zone, accepts it in UTC fed by parisChartTime', () => {
+    expect(rulesOf(ts, "xAxis: { type: 'time' },")).toEqual([
+      'echarts-time-axis-browser-zone',
+    ]);
+    expect(rulesOf(ts, "useUTC: true,\nxAxis: { type: 'time' },")).toEqual([]);
+    expect(rulesOf(ts, "xAxis: { type: 'category' },")).toEqual([]);
   });
 });

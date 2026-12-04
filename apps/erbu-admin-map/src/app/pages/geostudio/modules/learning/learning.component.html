@@ -131,7 +131,7 @@
               </td>
               <td class="cell-mono">{{ m.featureCount }}</td>
               <td class="cell-mono">{{ m.trainingDataSize | number }}</td>
-              <td>{{ m.trainedAt ?? '--' }}</td>
+              <td>{{ (m.trainedAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? '--' }}</td>
               <td>{{ m.createdBy }}</td>
               <td class="cell-actions">
                 @if (canTrain(m)) {

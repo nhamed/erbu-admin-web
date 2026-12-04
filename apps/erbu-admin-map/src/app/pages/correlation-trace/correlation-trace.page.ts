@@ -16,7 +16,7 @@ import {
   GanttRow,
   SpanStatus,
 } from './trace.service';
-import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-correlation-trace',
@@ -164,7 +164,7 @@ export class CorrelationTracePage implements OnDestroy {
   }
 
   formatNanoTimestamp(nanos: number): string {
-    return new Date(nanos / 1_000_000).toISOString();
+    return formatParis(nanos / 1_000_000, 'yyyy-MM-dd HH:mm:ss.SSS');
   }
 
   ganttIndent(depth: number): string {

@@ -220,7 +220,7 @@ export class MonitorComponent implements OnInit, OnDestroy {
         ],
         xAxis: {
           type: 'category',
-          data: data.timestamps,
+          data: data.timestamps.map((ts) => formatParis(ts, 'MM-dd HH:mm') ?? ''),
           axisLabel: { color: '#6b7280', fontSize: 10 },
           axisLine: { lineStyle: { color: '#2e3347' } },
         },
@@ -267,7 +267,7 @@ export class MonitorComponent implements OnInit, OnDestroy {
         ],
         xAxis: {
           type: 'category',
-          data: data.timestamps,
+          data: data.timestamps.map((ts) => formatParis(ts, 'MM-dd HH:mm') ?? ''),
           axisLabel: { color: '#6b7280', fontSize: 10 },
           axisLine: { lineStyle: { color: '#2e3347' } },
         },

@@ -1,4 +1,11 @@
-import { formatParis, parisWallClock, PARIS_TIME_ZONE } from './paris-time';
+import {
+  formatParis,
+  formatParisChartTime,
+  parisChartTime,
+  parisWallClock,
+  PARIS_TIME_ZONE,
+  resetParisDateReports,
+} from './paris-time';
 
 // These cases run under several process timezones (TZ=Europe/Paris,
 // TZ=America/Los_Angeles, TZ=Pacific/Auckland, the UTC CI runner): the expected
@@ -166,23 +173,84 @@ describe('formatParis — empty and invalid values (DatePipe behaviour)', () => 
     expect(formatParis(Number.NaN, 'yyyy-MM-dd')).toBeNull();
   });
 
-  it('throws on a value that is not a date', () => {
-    expect(() => formatParis('not a date', 'yyyy-MM-dd')).toThrow(
+  it('parisWallClock throws on a value that is not a date (calendar checked)', () => {
+    expect(() => parisWallClock('not a date')).toThrow(
       /unable to convert "not a date"/,
     );
-    expect(() => formatParis('2026-02-30', 'yyyy-MM-dd')).toThrow(
+    expect(() => parisWallClock('2026-02-30')).toThrow(/unable to convert/);
+    expect(() => parisWallClock('2026-10-05T25:00:00Z')).toThrow(
       /unable to convert/,
     );
-    expect(() => formatParis('2026-10-05T25:00:00Z', 'yyyy-MM-dd')).toThrow(
+    expect(() => parisWallClock(new Date(Number.NaN))).toThrow(
       /unable to convert/,
     );
-    expect(() => formatParis(new Date(Number.NaN), 'yyyy-MM-dd')).toThrow(
-      /unable to convert/,
-    );
+  });
+
+  it('formatParis shows an unreadable value as received and reports it once (no crash, not silent)', () => {
+    resetParisDateReports();
+    const error = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    try {
+      expect(formatParis('not a date', 'yyyy-MM-dd')).toBe('not a date');
+      expect(formatParis('not a date', 'HH:mm')).toBe('not a date');
+      expect(formatParis('2026-02-30', 'yyyy-MM-dd')).toBe('2026-02-30');
+      expect(formatParis(new Date(Number.NaN), 'yyyy-MM-dd')).toBe(
+        'Invalid Date',
+      );
+      expect(error).toHaveBeenCalledTimes(3);
+      expect(String(error.mock.calls[0][0])).toBe(
+        '[parisDate] value shown as received, not a date: "not a date"',
+      );
+      expect(String(error.mock.calls[1][0])).toContain('"2026-02-30"');
+    } finally {
+      error.mockRestore();
+      resetParisDateReports();
+    }
   });
 
   it('returns a Date (instanceof) for Angular formatDate, null for empty', () => {
     expect(parisWallClock('2026-10-05T22:30:00Z')).toBeInstanceOf(Date);
     expect(parisWallClock(null)).toBeNull();
+  });
+});
+
+describe('parisChartTime / formatParisChartTime — ECharts time axis in UTC on the Paris clock', () => {
+  it('writes the Paris wall-clock as a UTC epoch, so useUTC ticks fall on round Paris hours', () => {
+    // 22:00 UTC on 5 Oct 2026 = midnight in Paris (summer): a UTC day boundary of the axis.
+    expect(parisChartTime('2026-10-05T22:00:00Z')).toBe(
+      Date.UTC(2026, 9, 6, 0, 0),
+    );
+    // winter: 23:00 UTC on 31 Dec = midnight on 1 Jan in Paris.
+    expect(parisChartTime('2026-12-31T23:00:00Z')).toBe(
+      Date.UTC(2027, 0, 1, 0, 0),
+    );
+    expect(parisChartTime('2026-10-05')).toBe(Date.UTC(2026, 9, 5));
+    expect(parisChartTime(null)).toBeNull();
+  });
+
+  it('labels a chart value as written (Paris wall-clock), whatever the browser zone', () => {
+    const v = parisChartTime('2026-03-29T01:00:00Z');
+    expect(v).not.toBeNull();
+    expect(formatParisChartTime(v as number, 'yyyy-MM-dd HH:mm')).toBe(
+      '2026-03-29 03:00',
+    );
+    expect(
+      formatParisChartTime(Date.UTC(2026, 9, 6, 0, 30), 'MMM d HH:mm'),
+    ).toBe('Oct 6 00:30');
+  });
+
+  it('gives null for an unreadable value and reports it once', () => {
+    resetParisDateReports();
+    const error = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    try {
+      expect(parisChartTime('n/a')).toBeNull();
+      expect(error).toHaveBeenCalledTimes(1);
+    } finally {
+      error.mockRestore();
+      resetParisDateReports();
+    }
   });
 });

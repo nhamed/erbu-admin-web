@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   afterNextRender,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, formatNumber, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TripHealth, TripStatus } from '@erbu-admin-web/shared/models';
 
@@ -270,7 +270,7 @@ export class TripHealthTabPage implements OnInit, OnDestroy {
       case 'duration':
         return value.toFixed(1) + ' min';
       default:
-        return value.toLocaleString();
+        return formatNumber(value, 'en-US');
     }
   }
 

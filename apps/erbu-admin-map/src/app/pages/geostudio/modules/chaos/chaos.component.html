@@ -158,7 +158,7 @@
                     <span class="status-inactive">Inactive</span>
                   }
                 </td>
-                <td>{{ f.activatedAt ?? '--' }}</td>
+                <td>{{ (f.activatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? '--' }}</td>
                 <td>{{ f.activatedBy ?? '--' }}</td>
                 <td class="cell-impact">{{ f.impactDescription }}</td>
                 <td>
@@ -228,7 +228,7 @@
                   }
                 </td>
                 <td>{{ s.createdBy }}</td>
-                <td>{{ s.lastExecutedAt ?? '--' }}</td>
+                <td>{{ (s.lastExecutedAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? '--' }}</td>
                 <td class="cell-mono">{{ s.executionCount }}</td>
                 <td class="cell-mono">{{ s.schedule ?? '--' }}</td>
                 <td>

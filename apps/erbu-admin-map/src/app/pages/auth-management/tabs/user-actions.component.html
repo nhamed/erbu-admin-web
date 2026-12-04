@@ -38,7 +38,7 @@
             <button class="btn-action warn" (click)="lockUser()">Lock</button>
           </div>
         } @else {
-          <p class="info-text">Account is locked until {{ user.lockedUntil }}</p>
+          <p class="info-text">Account is locked until {{ user.lockedUntil | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</p>
           <button class="btn-action success" (click)="unlockUser()">Unlock</button>
         }
       </div>

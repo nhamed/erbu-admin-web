@@ -11,6 +11,8 @@ export { ParisDatePipe } from './lib/paris-time/paris-date.pipe';
 export {
   PARIS_TIME_ZONE,
   formatParis,
+  formatParisChartTime,
+  parisChartTime,
   parisWallClock,
 } from './lib/paris-time/paris-time';
 export type { DateInput } from './lib/paris-time/paris-time';

@@ -36,7 +36,11 @@ import {
 } from '@erbu-admin-web/shared/models';
 import { AuditService } from '../audit.service';
 import { JsonViewerDialogComponent, JsonViewerDialogData } from '../json-viewer-dialog.component';
-import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
+import {
+  ParisDatePipe,
+  formatParisChartTime,
+  parisChartTime,
+} from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-baselines',
@@ -294,22 +298,24 @@ export class BaselinesComponent implements OnInit {
         smooth: true,
         symbol: 'circle',
         symbolSize: 6,
-        data: pts.map(p => [p.timestamp, p.driftPercent]),
+        // Paris wall-clock written in UTC + useUTC: ticks on round Paris hours.
+        data: pts.map(p => [parisChartTime(p.timestamp), p.driftPercent]),
         areaStyle: { opacity: 0.1 },
       });
     }
 
     return {
+      useUTC: true,
       tooltip: {
         trigger: 'axis',
         formatter: (params: unknown) => {
           const list = params as Array<{
             seriesName: string;
-            data: [string, number];
+            data: [number, number];
             color: string;
           }>;
           if (!Array.isArray(list) || list.length === 0) return '';
-          const date = formatParis(list[0].data[0], 'medium') ?? '';
+          const date = formatParisChartTime(list[0].data[0], 'medium');
           const lines = list.map(
             item =>
               `<span style="color:${item.color}">●</span> ${item.seriesName}: ${item.data[1].toFixed(2)}%`,
@@ -323,8 +329,7 @@ export class BaselinesComponent implements OnInit {
         type: 'time',
         axisLabel: {
           fontSize: 11,
-          // ECharts reads a time axis in the browser zone: label it on the Paris wall-clock.
-          formatter: (value: number) => formatParis(value, 'MMM d HH:mm'),
+          formatter: (value: number) => formatParisChartTime(value, 'MMM d HH:mm'),
         },
       },
       yAxis: {

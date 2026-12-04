@@ -217,7 +217,7 @@
           </div>
           <div class="summary-item">
             <span class="summary-label">Start Time</span>
-            <span class="summary-value cell-mono">{{ traceSummary()?.startTime }}</span>
+            <span class="summary-value cell-mono">{{ traceSummary()?.startTime | parisDate: 'yyyy-MM-dd HH:mm:ss.SSS' }}</span>
           </div>
         </div>
       </div>

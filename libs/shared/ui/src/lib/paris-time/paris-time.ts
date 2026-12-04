@@ -14,6 +14,13 @@ import { formatDate } from '@angular/common';
  * - A value without a zone is shown as written: a civil date (`2026-10-05`,
  *   `DateOnly`) or a zone-less timestamp (`2026-10-05T22:30:00`). Moving it
  *   through a zone would shift a civil date by a day in a browser far from Paris.
+ *   Backend rule (checked 04/12/2026): no field read by the admin is a zone-less
+ *   timestamp — `timestamptz` everywhere, and the repositories that read a
+ *   `DateTimeKind.Unspecified` convert it to a UTC `DateTimeOffset` before
+ *   sending it. Their convention is "zone-less = UTC": a zone-less timestamp that
+ *   appeared one day would be shown at the UTC clock here, without warning, so a
+ *   new timestamp field must be emitted with its zone (`Z`). Only civil dates
+ *   (`DateOnly`) travel without a zone.
  *
  * Why not `DatePipe` + `DATE_PIPE_DEFAULT_OPTIONS`: Angular 22 resolves the
  * `timezone` option with `Date.parse('Jan 01, 1970 00:00:00 ' + timezone)`.
@@ -26,14 +33,16 @@ import { formatDate } from '@angular/common';
  * arithmetic (no shift when the Paris hour falls in a daylight-saving gap of the
  * browser's own zone).
  *
- * Templates use `ParisDatePipe` (`| parisDate`); code uses `formatParis`.
+ * Templates use `ParisDatePipe` (`| parisDate`); code uses `formatParis`;
+ * an ECharts time axis uses `parisChartTime` + `formatParisChartTime` with
+ * `useUTC: true`; a category axis receives labels already made by `formatParis`.
  * The structure guard `no-browser-timezone.guard.spec.ts` forbids `| date`,
  * `toLocale*String` on dates, `Intl.DateTimeFormat` and the local calendar
  * getters everywhere else in `apps/` and `libs/`.
  */
 export const PARIS_TIME_ZONE = 'Europe/Paris';
 
-/** What the gate accepts: the same inputs as Angular's `DatePipe`. */
+/** What the gate accepts: the same inputs as Angular's `DatePipe` (same string forms, see below). */
 export type DateInput = Date | string | number | null | undefined;
 
 interface WallClockFields {
@@ -46,10 +55,15 @@ interface WallClockFields {
   milliseconds: number;
 }
 
-// yyyy-MM-dd, optional [T| ]HH:mm[:ss[.fraction]], optional zone (Z, ±HH, ±HHmm, ±HH:mm).
-const ISO_8601 =
-  /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:[.,](\d+))?)?)?\s*(Z|[+-]\d{2}(?::?\d{2})?)?$/i;
+// Same reading order as Angular's DatePipe (`toDate`), so the same texts are accepted:
+// 1. a civil date `yyyy`, `yyyy-M` or `yyyy-M-d` (1 or 2 digits), read as written;
+// 2. a number in a string (epoch milliseconds);
+// 3. ISO-8601 `yyyy-MM-dd[T| ]HH[:mm[:ss[.fraction]]]` (separators optional, like
+//    Angular's ISO8601_DATE_REGEX), with an optional zone (Z, ±HH, ±HHmm, ±HH:mm).
+const CIVIL_DATE = /^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/;
 const NUMERIC = /^-?\d+(?:\.\d+)?$/;
+const ISO_8601 =
+  /^(\d{4,})-?(\d\d)-?(\d\d)(?:[T ](\d\d)(?::?(\d\d)(?::?(\d\d)(?:[.,](\d+))?)?)?)?\s*(Z|[+-]\d\d(?::?\d\d)?)?$/i;
 const MS_PER_MINUTE = 60_000;
 
 let parisFieldsFormat: Intl.DateTimeFormat | undefined;
@@ -113,7 +127,7 @@ function parisOffsetMinutes(epochMs: number): number {
  * the wall-clock whatever the zone of the browser running the code.
  */
 class WallClockDate extends Date {
-  private readonly wall: WallClockFields;
+  readonly wall: WallClockFields;
   private readonly offsetMinutes: number;
 
   constructor(epochMs: number, wall: WallClockFields, offsetMinutes: number) {
@@ -243,13 +257,54 @@ export function parisWallClock(value: DateInput): Date | null {
   if (typeof value === 'string') {
     const text = value.trim();
     if (text === '') return null;
+    const civil = text.match(CIVIL_DATE);
+    if (civil) {
+      return fromZoneLess(
+        {
+          year: Number(civil[1]),
+          month: Number(civil[2] ?? 1) - 1,
+          day: Number(civil[3] ?? 1),
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          milliseconds: 0,
+        },
+        value,
+      );
+    }
+    if (NUMERIC.test(text)) return fromInstant(Number(text), value);
     const iso = text.match(ISO_8601);
     if (iso) return fromIsoMatch(iso, value);
-    if (NUMERIC.test(text)) return fromInstant(Number(text), value);
-    // Any other text (RFC 2822 with its zone, …) is an instant, as for DatePipe.
+    // Any other text (RFC 2822 `Mon, 05 Oct 2026 22:30:00 GMT`, …) is read by the
+    // browser, as DatePipe does: give it a zone, or it is read in the browser zone.
+    // The backend never sends such text (ISO-8601 only).
     return fromInstant(new Date(text).getTime(), value);
   }
   throw invalid(value);
+}
+
+const loggedUnreadable = new Set<string>();
+
+/**
+ * An unreadable value is shown as it came (an operator still reads it) and
+ * reported once per distinct value on the console — never swallowed silently,
+ * never a crash of the whole template block.
+ */
+function reportUnreadable(value: unknown, error: unknown): string {
+  const raw = String(value);
+  if (!loggedUnreadable.has(raw)) {
+    loggedUnreadable.add(raw);
+    console.error(
+      `[parisDate] value shown as received, not a date: "${raw}"`,
+      error,
+    );
+  }
+  return raw;
+}
+
+/** Test seam: forget which unreadable values were already reported. */
+export function resetParisDateReports(): void {
+  loggedUnreadable.clear();
 }
 
 /**
@@ -257,6 +312,8 @@ export function parisWallClock(value: DateInput): Date | null {
  * (`'medium'`, `'yyyy-MM-dd HH:mm'`, …) on the Europe/Paris wall-clock.
  * Returns `null` for an empty value, like `DatePipe`; a `Date` or an epoch
  * number (an instant read in the browser, e.g. `new Date()`) always gives text.
+ * A value that is not a date is returned as received and reported once
+ * (`console.error`), instead of throwing like `DatePipe`.
  */
 export function formatParis(
   value: Date | number,
@@ -273,6 +330,53 @@ export function formatParis(
   format = 'mediumDate',
   locale = 'en-US',
 ): string | null {
-  const wall = parisWallClock(value);
+  let wall: Date | null;
+  try {
+    wall = parisWallClock(value);
+  } catch (error) {
+    return reportUnreadable(value, error);
+  }
   return wall === null ? null : formatDate(wall, format, locale);
+}
+
+/**
+ * ECharts time axis (`type: 'time'`) on the Paris clock: ECharts places the
+ * ticks of a time axis in the browser zone, or in UTC with `useUTC: true`.
+ * Feed the axis with `parisChartTime(value)` — the Paris wall-clock fields
+ * written as a UTC epoch — set `useUTC: true` on the chart, and label it with
+ * `formatParisChartTime`: ticks then fall on round Paris hours and days in
+ * every browser. `null` for an empty or unreadable value (reported once).
+ */
+export function parisChartTime(value: DateInput): number | null {
+  let wall: Date | null;
+  try {
+    wall = parisWallClock(value);
+  } catch (error) {
+    reportUnreadable(value, error);
+    return null;
+  }
+  return wall instanceof WallClockDate ? fieldsAsUtcMs(wall.wall) : null;
+}
+
+/** Formats a value of [parisChartTime] (a Paris wall-clock written in UTC) as written. */
+export function formatParisChartTime(
+  chartMs: number,
+  format = 'medium',
+  locale = 'en-US',
+): string {
+  const d = new Date(chartMs);
+  const wall: WallClockFields = {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth(),
+    day: d.getUTCDate(),
+    hours: d.getUTCHours(),
+    minutes: d.getUTCMinutes(),
+    seconds: d.getUTCSeconds(),
+    milliseconds: d.getUTCMilliseconds(),
+  };
+  try {
+    return formatDate(fromZoneLess(wall, chartMs), format, locale);
+  } catch (error) {
+    return reportUnreadable(chartMs, error);
+  }
 }
