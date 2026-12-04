@@ -87,7 +87,7 @@
             }
             <div class="detail-row">
               <span class="detail-label">Modified</span>
-              <span class="detail-value">{{ selected.lastModifiedAt | date:'short' }}</span>
+              <span class="detail-value">{{ selected.lastModifiedAt | parisDate:'short' }}</span>
             </div>
           </div>
         }
@@ -180,7 +180,7 @@
                         }
                         <div class="cap-meta">
                           <span class="text-muted">
-                            Modified {{ cap.lastModifiedAt | date:'short' }} by {{ cap.lastModifiedBy }}
+                            Modified {{ cap.lastModifiedAt | parisDate:'short' }} by {{ cap.lastModifiedBy }}
                           </span>
                         </div>
                       </div>
@@ -296,9 +296,9 @@
                         </div>
                         <div class="override-meta">
                           <span class="text-muted">{{ o.reason }}</span>
-                          <span class="text-muted">by {{ o.appliedBy }} &middot; {{ o.appliedAt | date:'short' }}</span>
+                          <span class="text-muted">by {{ o.appliedBy }} &middot; {{ o.appliedAt | parisDate:'short' }}</span>
                           @if (o.expiresAt) {
-                            <span class="tag">expires {{ o.expiresAt | date:'short' }}</span>
+                            <span class="tag">expires {{ o.expiresAt | parisDate:'short' }}</span>
                           }
                         </div>
                       </div>
@@ -321,7 +321,7 @@
                         </div>
                         <div class="override-meta">
                           <span class="text-muted">{{ o.reason }}</span>
-                          <span class="text-muted">by {{ o.appliedBy }} &middot; {{ o.appliedAt | date:'short' }}</span>
+                          <span class="text-muted">by {{ o.appliedBy }} &middot; {{ o.appliedAt | parisDate:'short' }}</span>
                         </div>
                       </div>
                     }
@@ -382,7 +382,7 @@
                             </div>
                             <div class="adr-meta">
                               <span class="text-muted">
-                                Created {{ adr.createdAt | date:'mediumDate' }} by {{ adr.createdBy }}
+                                Created {{ adr.createdAt | parisDate:'mediumDate' }} by {{ adr.createdBy }}
                               </span>
                               @if (adr.supersededBy) {
                                 <span class="tag">Superseded by {{ adr.supersededBy }}</span>

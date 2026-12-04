@@ -33,7 +33,7 @@
               </td>
               <td class="mono">{{ evt.reference }}</td>
               <td class="mono">{{ evt.tripId ?? '--' }}</td>
-              <td>{{ evt.createdAt | date:'medium' }}</td>
+              <td>{{ evt.createdAt | parisDate:'medium' }}</td>
             </tr>
           }
         </tbody>

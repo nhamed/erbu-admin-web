@@ -18,6 +18,7 @@ import {
   BackupStatus,
   CreateBackupRequest,
 } from './env-backup.service';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-env-backup',
@@ -305,13 +306,7 @@ export class EnvBackupPage implements OnInit, OnDestroy {
   }
 
   formatDate(iso: string): string {
-    return new Date(iso).toLocaleString('en-GB', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    return formatParis(iso, 'dd MMM yyyy, HH:mm') ?? '';
   }
 
   trackByBackupId(_: number, backup: EnvBackup): string {

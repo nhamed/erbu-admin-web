@@ -26,12 +26,14 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { AlarmRule, AlarmCondition, AlarmSeverity } from '@erbu-admin-web/shared/models';
 import { MarketplaceService, AlarmRuleFormData } from '../marketplace.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-alarm-engine-tab',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

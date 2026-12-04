@@ -290,7 +290,7 @@
                     <mat-card-header>
                       <mat-icon>{{ cap.type === 'screenshot' ? 'image' : 'movie' }}</mat-icon>
                       <mat-card-title>{{ cap.type | titlecase }}</mat-card-title>
-                      <mat-card-subtitle>{{ cap.capturedAt | date: 'HH:mm:ss' }}</mat-card-subtitle>
+                      <mat-card-subtitle>{{ cap.capturedAt | parisDate: 'HH:mm:ss' }}</mat-card-subtitle>
                     </mat-card-header>
                     <mat-card-content>
                       <div class="capture-meta">
@@ -395,7 +395,7 @@
                 <ng-container matColumnDef="lastRunAt">
                   <th mat-header-cell *matHeaderCellDef>Last Run At</th>
                   <td mat-cell *matCellDef="let f">
-                    {{ f.lastRunAt ? (f.lastRunAt | date: 'yyyy-MM-dd HH:mm') : '--' }}
+                    {{ f.lastRunAt ? (f.lastRunAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}
                   </td>
                 </ng-container>
 
@@ -457,7 +457,7 @@
                 <ng-container matColumnDef="startedAt">
                   <th mat-header-cell *matHeaderCellDef>Started</th>
                   <td mat-cell *matCellDef="let r">
-                    {{ r.startedAt | date: 'yyyy-MM-dd HH:mm:ss' }}
+                    {{ r.startedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
                   </td>
                 </ng-container>
 
@@ -549,7 +549,7 @@
               } @else {
                 @for (entry of filteredLogs(); track entry.timestamp + entry.pid) {
                   <div class="log-entry" [class]="getLogLevelClass(entry.level)">
-                    <span class="log-time">{{ entry.timestamp | date: 'HH:mm:ss.SSS' }}</span>
+                    <span class="log-time">{{ entry.timestamp | parisDate: 'HH:mm:ss.SSS' }}</span>
                     <span class="log-level">{{ entry.level }}</span>
                     <span class="log-pid">{{ entry.pid }}</span>
                     <span class="log-tag">{{ entry.tag }}</span>

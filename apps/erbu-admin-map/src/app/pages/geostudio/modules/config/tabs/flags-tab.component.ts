@@ -8,11 +8,12 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfigService, FeatureFlag, FlagStatus } from '../config.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-config-flags-tab',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './flags-tab.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

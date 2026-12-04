@@ -25,6 +25,7 @@ import {
   TwinStatus,
   DivergenceLevel,
 } from './digital-twin.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -35,7 +36,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-digital-twin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './digital-twin.component.html',
   styleUrl: './digital-twin.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -183,7 +184,7 @@ export class DigitalTwinComponent implements OnInit, OnDestroy {
     const data = this.trafficComparisons();
     if (data.length === 0) return;
 
-    const timestamps = data.map((d) => d.timestamp);
+    const timestamps = data.map((d) => formatParis(d.timestamp, 'MM-dd HH:mm') ?? '');
 
     this.trafficChart.setOption(
       {
@@ -282,7 +283,7 @@ export class DigitalTwinComponent implements OnInit, OnDestroy {
         grid: { left: '3%', right: '4%', bottom: '10%', containLabel: true },
         xAxis: {
           type: 'category',
-          data: timestamps,
+          data: timestamps.map((ts) => formatParis(ts, 'MM-dd HH:mm') ?? ''),
           axisLabel: { color: '#b0b0b0', rotate: 30 },
           splitLine: { lineStyle: { color: '#333' } },
         },

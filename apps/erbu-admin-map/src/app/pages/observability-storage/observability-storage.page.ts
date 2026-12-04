@@ -16,13 +16,14 @@ import {
   CleanupSchedule,
 } from './observability.service';
 import { DevToolsService } from '@erbu-admin-web/shared/data-access';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const AUTO_REFRESH_MS = 30_000;
 
 @Component({
   selector: 'app-observability-storage',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './observability-storage.page.html',
   styleUrl: './observability-storage.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

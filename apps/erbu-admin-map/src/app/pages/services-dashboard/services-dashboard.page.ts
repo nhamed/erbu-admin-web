@@ -20,11 +20,12 @@ import {
   ServiceActionLog,
   ServiceControlAction,
 } from './services-dashboard.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-services-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ParisDatePipe],
   templateUrl: './services-dashboard.page.html',
   styleUrl: './services-dashboard.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -42,6 +42,7 @@ import {
   CoverageMatrixEntry,
   CoverageTrendPoint,
 } from './coverage.service';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-coverage-tab',
@@ -353,7 +354,7 @@ export class CoverageTabPage implements OnInit {
           const url = URL.createObjectURL(blob);
           const anchor = document.createElement('a');
           anchor.href = url;
-          anchor.download = `coverage-report-${new Date().toISOString().slice(0, 10)}.pdf`;
+          anchor.download = `coverage-report-${formatParis(new Date(), 'yyyy-MM-dd')}.pdf`;
           anchor.click();
           URL.revokeObjectURL(url);
           this.snackBar.open('Report downloaded.', 'OK', { duration: 3000 });

@@ -24,16 +24,16 @@
           @for (p of payouts(); track trackByPayoutId($index, p)) {
             <tr>
               <td class="mono">{{ p.reference }}</td>
-              <td>{{ p.periodStart | date:'shortDate' }} - {{ p.periodEnd | date:'shortDate' }}</td>
+              <td>{{ p.periodStart | parisDate:'shortDate' }} - {{ p.periodEnd | parisDate:'shortDate' }}</td>
               <td class="amount">{{ p.amount | currency:p.currency }}</td>
               <td>{{ p.method }}</td>
               <td>
                 <span class="status-chip" [ngClass]="statusClass(p.status)">{{ p.status }}</span>
               </td>
-              <td>{{ p.createdAt | date:'medium' }}</td>
+              <td>{{ p.createdAt | parisDate:'medium' }}</td>
               <td>
                 @if (p.paidAt) {
-                  {{ p.paidAt | date:'medium' }}
+                  {{ p.paidAt | parisDate:'medium' }}
                 } @else {
                   --
                 }

@@ -16,11 +16,12 @@ import {
   GanttRow,
   SpanStatus,
 } from './trace.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-correlation-trace',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './correlation-trace.page.html',
   styleUrl: './correlation-trace.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -163,7 +164,7 @@ export class CorrelationTracePage implements OnDestroy {
   }
 
   formatNanoTimestamp(nanos: number): string {
-    return new Date(nanos / 1_000_000).toISOString();
+    return formatParis(nanos / 1_000_000, 'yyyy-MM-dd HH:mm:ss.SSS');
   }
 
   ganttIndent(depth: number): string {

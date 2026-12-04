@@ -30,12 +30,14 @@ import {
   ReportStatus,
   ScheduledReport,
 } from './reports.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-reports-tab',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatButtonModule,

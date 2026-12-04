@@ -33,12 +33,14 @@ import {
   AlertRule,
   NotificationPreferences,
 } from './alert-center.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-alert-center',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

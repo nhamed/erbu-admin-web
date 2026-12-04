@@ -15,11 +15,12 @@ import {
   MinioObjectDetail,
 } from './minio.service';
 import { DevToolsService } from '@erbu-admin-web/shared/data-access';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-minio-objects',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './minio-objects.page.html',
   styleUrl: './minio-objects.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

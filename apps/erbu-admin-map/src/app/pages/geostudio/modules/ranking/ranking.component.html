@@ -68,7 +68,7 @@
                 </span>
               </div>
               <div class="profile-dates">
-                <span>Updated {{ profile.updatedAt }}</span>
+                <span>Updated {{ profile.updatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             </div>
           } @empty {
@@ -108,7 +108,7 @@
             </span>
             <span class="info-item">
               <span class="material-icons">calendar_today</span>
-              Created {{ profile.createdAt }}
+              Created {{ profile.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
             </span>
             @if (profile.decayFunction) {
               <span class="info-item">

@@ -23,12 +23,14 @@ import {
 } from '@erbu-admin-web/shared/models';
 import { AuditService } from '../audit.service';
 import { AuditTunnelService } from '../audit-tunnel.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-mission-control',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,

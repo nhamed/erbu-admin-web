@@ -20,6 +20,7 @@ import {
   FeatureImportance,
   FeatureGroup,
 } from './feature-store.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -30,7 +31,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-feature-store',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './feature-store.component.html',
   styleUrl: './feature-store.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

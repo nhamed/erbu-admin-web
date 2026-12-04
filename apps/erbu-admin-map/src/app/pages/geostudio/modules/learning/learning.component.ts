@@ -19,6 +19,7 @@ import {
   TrainingHistoryEntry,
 } from './learning.service';
 import { LearningModel, LearningModelStatus } from '@erbu-admin-web/shared/models';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -29,7 +30,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-learning',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './learning.component.html',
   styleUrl: './learning.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -126,7 +127,7 @@ export class LearningComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
           this.updateTrainingChart();

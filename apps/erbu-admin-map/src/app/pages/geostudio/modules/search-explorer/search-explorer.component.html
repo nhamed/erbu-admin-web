@@ -113,7 +113,7 @@
               <div class="saved-query-meta">
                 <span class="saved-query-syntax">{{ saved.syntax }}</span>
                 <span class="saved-query-index">{{ saved.index || 'All' }}</span>
-                <span class="saved-query-date">{{ saved.createdAt }}</span>
+                <span class="saved-query-date">{{ saved.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             </div>
             <button class="btn-icon-sm" (click)="onDeleteSavedQuery(saved.id)" title="Delete">

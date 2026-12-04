@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   afterNextRender,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, formatNumber, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
@@ -30,6 +30,7 @@ import {
 import { PaymentEventsComponent } from './tabs/payment-events.component';
 import { PaymentAuditComponent } from './tabs/payment-audit.component';
 import { DriverVirementsComponent } from './tabs/driver-virements.component';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 // ---------- ECharts dynamic import type ----------
 type EChartsInstance = {
@@ -43,6 +44,7 @@ type EChartsInstance = {
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatTabsModule,
     MatButtonModule,
     MatIconModule,
@@ -184,14 +186,11 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
   ): string {
     switch (format) {
       case 'currency':
-        return value.toLocaleString('en', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }) + ' ' + (currency ?? '');
+        return formatNumber(value, 'en-US', '1.2-2') + ' ' + (currency ?? '');
       case 'percent':
         return value.toFixed(1) + '%';
       default:
-        return value.toLocaleString();
+        return formatNumber(value, 'en-US');
     }
   }
 
@@ -291,10 +290,7 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
     if (!this.volumeChart || data.length === 0) return;
 
     const timestamps = data.map((p) =>
-      new Date(p.timestamp).toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      formatParis(p.timestamp, 'HH:mm') ?? '',
     );
 
     this.volumeChart.setOption(
@@ -361,10 +357,7 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
     if (!this.failureChart || data.length === 0) return;
 
     const timestamps = data.map((p) =>
-      new Date(p.timestamp).toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      formatParis(p.timestamp, 'HH:mm') ?? '',
     );
 
     this.failureChart.setOption(

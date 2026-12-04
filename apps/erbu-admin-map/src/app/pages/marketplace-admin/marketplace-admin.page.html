@@ -181,11 +181,11 @@
               </div>
               <div class="detail-item">
                 <span class="detail-label">Joined</span>
-                <span class="detail-value">{{ p.joinedAt | date: 'yyyy-MM-dd' }}</span>
+                <span class="detail-value">{{ p.joinedAt | parisDate: 'yyyy-MM-dd' }}</span>
               </div>
               <div class="detail-item">
                 <span class="detail-label">Last Trip</span>
-                <span class="detail-value">{{ p.lastTripAt ? (p.lastTripAt | date: 'yyyy-MM-dd HH:mm') : 'None' }}</span>
+                <span class="detail-value">{{ p.lastTripAt ? (p.lastTripAt | parisDate: 'yyyy-MM-dd HH:mm') : 'None' }}</span>
               </div>
               <div class="detail-item detail-item-full">
                 <span class="detail-label">Zones</span>
@@ -325,7 +325,7 @@
               <ng-container matColumnDef="createdAt">
                 <th mat-header-cell *matHeaderCellDef>Time</th>
                 <td mat-cell *matCellDef="let row">
-                  {{ row.createdAt | date: 'yyyy-MM-dd HH:mm:ss' }}
+                  {{ row.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
                 </td>
               </ng-container>
 

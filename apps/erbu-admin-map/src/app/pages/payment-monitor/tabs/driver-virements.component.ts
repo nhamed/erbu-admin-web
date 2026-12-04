@@ -25,12 +25,14 @@ import {
   PaymentMonitorService,
   VirementsFilter,
 } from '../payment-monitor.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-driver-virements',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTableModule,
     MatButtonModule,

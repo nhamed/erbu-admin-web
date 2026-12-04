@@ -74,7 +74,7 @@
               <div class="detail-grid">
                 <div class="detail-item">
                   <span class="detail-label">Created</span>
-                  <span class="detail-value">{{ schema.createdAt | date:'medium' }}</span>
+                  <span class="detail-value">{{ schema.createdAt | parisDate:'medium' }}</span>
                 </div>
                 <div class="detail-item">
                   <span class="detail-label">Created by</span>
@@ -83,7 +83,7 @@
                 @if (schema.activatedAt) {
                   <div class="detail-item">
                     <span class="detail-label">Activated</span>
-                    <span class="detail-value">{{ schema.activatedAt | date:'medium' }}</span>
+                    <span class="detail-value">{{ schema.activatedAt | parisDate:'medium' }}</span>
                   </div>
                 }
                 @if (schema.compatibleVersions.length > 0) {

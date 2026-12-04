@@ -14,11 +14,12 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { DriverManagementService, MarketplaceEntry, MarketplaceStatus } from '../driver-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-driver-marketplace',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatProgressSpinnerModule, MatSnackBarModule],
+  imports: [CommonModule, ParisDatePipe, MatIconModule, MatProgressSpinnerModule, MatSnackBarModule],
   templateUrl: './driver-marketplace.component.html',
   styleUrl: './driver-tabs-shared.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

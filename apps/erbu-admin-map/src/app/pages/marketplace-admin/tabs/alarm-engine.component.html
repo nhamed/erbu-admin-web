@@ -108,7 +108,7 @@
         <ng-container matColumnDef="lastEvaluatedAt">
           <th mat-header-cell *matHeaderCellDef>Last Evaluated</th>
           <td mat-cell *matCellDef="let rule">
-            {{ rule.lastEvaluatedAt ? (rule.lastEvaluatedAt | date: 'HH:mm:ss') : 'Never' }}
+            {{ rule.lastEvaluatedAt ? (rule.lastEvaluatedAt | parisDate: 'HH:mm:ss') : 'Never' }}
           </td>
         </ng-container>
 

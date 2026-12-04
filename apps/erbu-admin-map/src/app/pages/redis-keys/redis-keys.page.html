@@ -26,7 +26,7 @@
         <span class="redis-version">Redis {{ stats.redisVersion }}</span>
       }
       @if (lastRefreshed(); as lr) {
-        <span class="last-refresh">Updated {{ lr | date: 'HH:mm:ss' }}</span>
+        <span class="last-refresh">Updated {{ lr | parisDate: 'HH:mm:ss' }}</span>
       }
     </div>
   </header>

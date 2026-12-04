@@ -21,7 +21,7 @@
         </div>
         <div class="info-row">
           <span class="label">Date of Birth</span>
-          <span class="value">{{ d.dateOfBirth | date:'mediumDate' }}</span>
+          <span class="value">{{ d.dateOfBirth | parisDate:'mediumDate' }}</span>
         </div>
       </section>
 
@@ -78,11 +78,11 @@
         <h4>Dates</h4>
         <div class="info-row">
           <span class="label">Created</span>
-          <span class="value">{{ d.createdAt | date:'medium' }}</span>
+          <span class="value">{{ d.createdAt | parisDate:'medium' }}</span>
         </div>
         <div class="info-row">
           <span class="label">Last Active</span>
-          <span class="value">{{ d.lastActiveAt | date:'medium' }}</span>
+          <span class="value">{{ d.lastActiveAt | parisDate:'medium' }}</span>
         </div>
       </section>
 
