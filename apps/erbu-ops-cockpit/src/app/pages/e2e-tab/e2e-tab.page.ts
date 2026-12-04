@@ -41,6 +41,7 @@ import {
 import { DeviceService } from './device.service';
 import { E2ELaunchOptionsComponent } from './components/launch-options.component';
 import { E2EAuditSectionComponent } from './components/audit-section.component';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const LOG_POLL_MS = 3_000;
 const RESULTS_REFRESH_MS = 15_000;
@@ -65,6 +66,7 @@ interface TripGraphEdge {
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatCardModule,
     MatTableModule,
     MatButtonModule,

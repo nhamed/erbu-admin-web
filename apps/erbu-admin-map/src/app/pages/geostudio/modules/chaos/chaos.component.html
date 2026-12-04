@@ -46,7 +46,7 @@
           <p>Immediately deactivates ALL active faults. No confirmation required.</p>
           @if (state().lastKillSwitchAt) {
             <span class="kill-meta">
-              Last triggered: {{ state().lastKillSwitchAt }} by {{ state().lastKillSwitchBy }}
+              Last triggered: {{ state().lastKillSwitchAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }} by {{ state().lastKillSwitchBy }}
             </span>
           }
         </div>

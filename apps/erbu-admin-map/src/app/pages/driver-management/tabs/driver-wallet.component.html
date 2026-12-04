@@ -57,7 +57,7 @@
                 {{ tx.amount | currency:tx.currency }}
               </td>
               <td class="amount">{{ tx.balanceAfter | currency:tx.currency }}</td>
-              <td>{{ tx.createdAt | date:'medium' }}</td>
+              <td>{{ tx.createdAt | parisDate:'medium' }}</td>
               <td class="mono">{{ tx.reference ?? '--' }}</td>
             </tr>
           }

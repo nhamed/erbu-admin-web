@@ -25,12 +25,14 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { MarketplaceReservation, ReservationStatus } from '@erbu-admin-web/shared/models';
 import { MarketplaceService } from '../marketplace.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-reservations-tab',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

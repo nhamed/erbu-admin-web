@@ -74,7 +74,7 @@
                 <span class="activity-message">{{ item.message }}</span>
                 <div class="activity-meta">
                   <span class="activity-module">{{ item.module }}</span>
-                  <span class="activity-time">{{ item.timestamp }}</span>
+                  <span class="activity-time">{{ item.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
               </div>
               @if (item.severity !== 'info') {

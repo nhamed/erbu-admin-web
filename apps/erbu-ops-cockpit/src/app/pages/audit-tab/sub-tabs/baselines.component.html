@@ -58,7 +58,7 @@
             }
           </div>
           <div class="baseline-meta">
-            Captured {{ baseline.capturedAt | date:'short' }} by {{ baseline.capturedBy }}
+            Captured {{ baseline.capturedAt | parisDate:'short' }} by {{ baseline.capturedBy }}
           </div>
           @if (baseline.notes) {
             <div class="baseline-meta">{{ baseline.notes }}</div>

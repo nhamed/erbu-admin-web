@@ -76,7 +76,7 @@
         <ng-container matColumnDef="scheduledAt">
           <th mat-header-cell *matHeaderCellDef>Scheduled</th>
           <td mat-cell *matCellDef="let row">
-            {{ row.scheduledAt | date: 'yyyy-MM-dd HH:mm' }}
+            {{ row.scheduledAt | parisDate: 'yyyy-MM-dd HH:mm' }}
           </td>
         </ng-container>
 
@@ -184,11 +184,11 @@
         </div>
         <div class="detail-item">
           <span class="detail-label">Scheduled</span>
-          <span class="detail-value">{{ r.scheduledAt | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+          <span class="detail-value">{{ r.scheduledAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
         </div>
         <div class="detail-item">
           <span class="detail-label">Created</span>
-          <span class="detail-value">{{ r.createdAt | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+          <span class="detail-value">{{ r.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
         </div>
         <div class="detail-item">
           <span class="detail-label">Estimated Fare</span>
@@ -204,7 +204,7 @@
         </div>
         <div class="detail-item">
           <span class="detail-label">Cancellation Deadline</span>
-          <span class="detail-value">{{ r.cancellationDeadline | date: 'yyyy-MM-dd HH:mm' }}</span>
+          <span class="detail-value">{{ r.cancellationDeadline | parisDate: 'yyyy-MM-dd HH:mm' }}</span>
         </div>
       </div>
     </mat-card-content>

@@ -172,7 +172,7 @@
                   </td>
                   <td class="cell-mono">{{ formatNumber(f.rowCount) }}</td>
                   <td class="cell-mono">{{ f.nullPercentage.toFixed(1) }}%</td>
-                  <td>{{ f.lastComputedAt }}</td>
+                  <td>{{ f.lastComputedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   <td class="cell-mono">v{{ f.version }}</td>
                 </tr>
               } @empty {
@@ -268,11 +268,11 @@
               </div>
               <div class="detail-field">
                 <span class="field-label">Created</span>
-                <span class="field-value">{{ feature.createdAt }}</span>
+                <span class="field-value">{{ feature.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
               <div class="detail-field">
                 <span class="field-label">Updated</span>
-                <span class="field-value">{{ feature.updatedAt }}</span>
+                <span class="field-value">{{ feature.updatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             </div>
 

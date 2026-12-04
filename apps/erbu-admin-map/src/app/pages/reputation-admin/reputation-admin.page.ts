@@ -22,6 +22,7 @@ import {
   FraudAlertSeverity,
   ScoreAdjustment,
 } from './reputation.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -32,7 +33,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-reputation-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './reputation-admin.page.html',
   styleUrl: './reputation-admin.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -130,7 +131,7 @@ export class ReputationAdminPage implements OnInit, OnDestroy {
         grid: { left: 48, right: 24, top: 16, bottom: 32, containLabel: true },
         xAxis: {
           type: 'category',
-          data: data.map((p) => new Date(p.timestamp).toLocaleDateString()),
+          data: data.map((p) => formatParis(p.timestamp, 'yyyy-MM-dd') ?? ''),
           axisLabel: { color: '#b0b0b0' },
           axisLine: { lineStyle: { color: '#555' } },
         },

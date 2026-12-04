@@ -20,6 +20,7 @@ import {
   QueryVolumePoint,
   HistorySortField,
 } from './history.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -30,7 +31,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-history',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './history.component.html',
   styleUrl: './history.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

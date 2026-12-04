@@ -23,12 +23,14 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
 import { PaymentAudit } from '@erbu-admin-web/shared/models';
 import { PaymentMonitorService, AuditFilter } from '../payment-monitor.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-payment-audit',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTableModule,
     MatButtonModule,

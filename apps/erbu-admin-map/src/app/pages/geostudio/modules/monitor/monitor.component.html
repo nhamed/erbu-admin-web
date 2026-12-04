@@ -79,7 +79,7 @@
               <span class="material-icons">{{ alertLevelIcon(event.level) }}</span>
               <div class="te-content">
                 <span class="te-title">{{ event.title }}</span>
-                <span class="te-time">{{ event.timestamp }}</span>
+                <span class="te-time">{{ event.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             </div>
           }
@@ -155,7 +155,7 @@
                     </td>
                     <td>{{ q.index }}</td>
                     <td>{{ q.resultCount | number }}</td>
-                    <td class="time-cell">{{ q.timestamp }}</td>
+                    <td class="time-cell">{{ q.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   </tr>
                 } @empty {
                   <tr>
@@ -199,7 +199,7 @@
                   </div>
                 </div>
                 <div class="freshness-footer">
-                  <span class="freshness-last-doc">Last doc: {{ idx.lastDocumentAt }}</span>
+                  <span class="freshness-last-doc">Last doc: {{ idx.lastDocumentAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
               </div>
             } @empty {
@@ -243,7 +243,7 @@
                   <div class="alert-meta">
                     <span>Source: {{ alert.source }}</span>
                     <span>{{ alert.metric }}: {{ alert.currentValue }} (threshold: {{ alert.threshold }})</span>
-                    <span>Triggered: {{ alert.triggeredAt }}</span>
+                    <span>Triggered: {{ alert.triggeredAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                   </div>
                 </div>
                 <div class="alert-actions">

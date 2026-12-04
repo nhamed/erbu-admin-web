@@ -309,7 +309,7 @@
           <tbody>
             @for (log of actionLogs(); track trackByLogId($index, log)) {
               <tr>
-                <td class="cell-mono">{{ log.performedAt }}</td>
+                <td class="cell-mono">{{ log.performedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                 <td>{{ log.serviceName }}</td>
                 <td>
                   <span class="action-badge">{{ log.action }}</span>

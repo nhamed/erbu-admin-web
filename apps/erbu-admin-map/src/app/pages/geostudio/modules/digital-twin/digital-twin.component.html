@@ -11,7 +11,7 @@
     </div>
     <div class="header-right">
       @if (lastUpdatedAt()) {
-        <span class="last-updated">Updated {{ lastUpdatedAt() }}</span>
+        <span class="last-updated">Updated {{ lastUpdatedAt() | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
       }
     </div>
   </header>
@@ -266,7 +266,7 @@
                     <div class="divergence-header">
                       <span class="divergence-level-badge">{{ div.divergenceLevel }}</span>
                       <span class="divergence-query">{{ div.queryText }}</span>
-                      <span class="divergence-time">{{ div.executedAt }}</span>
+                      <span class="divergence-time">{{ div.executedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                     </div>
                     <div class="divergence-stats">
                       <span>Results: {{ div.liveResultCount }} vs {{ div.shadowResultCount }} ({{ div.resultCountDelta >= 0 ? '+' : '' }}{{ div.resultCountDelta }})</span>
@@ -336,7 +336,7 @@
                     </div>
                     <div class="detail-field">
                       <label>Executed</label>
-                      <span>{{ div.executedAt }}</span>
+                      <span>{{ div.executedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
@@ -400,7 +400,7 @@
                         (click)="onSelectShadowQuery(query)"
                       >
                         <td class="query-cell">{{ query.queryText }}</td>
-                        <td>{{ query.executedAt }}</td>
+                        <td>{{ query.executedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                         <td class="cell-mono">{{ query.liveLatencyMs }}ms</td>
                         <td class="cell-mono">{{ query.shadowLatencyMs }}ms</td>
                         <td class="cell-mono" [class]="matchRateClass(query.overlapPercent)">

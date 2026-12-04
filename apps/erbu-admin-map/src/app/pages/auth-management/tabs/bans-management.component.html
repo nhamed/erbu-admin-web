@@ -123,7 +123,7 @@
           <td>
             <span class="status-pill" [class]="banStatusClass(ban.status)">{{ ban.status }}</span>
           </td>
-          <td class="cell-mono">{{ ban.bannedAt }}</td>
+          <td class="cell-mono">{{ ban.bannedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
           <td class="cell-mono">{{ ban.expiresAt ?? 'Permanent' }}</td>
           <td>{{ ban.bannedBy }}</td>
           <td>

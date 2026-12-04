@@ -13,6 +13,7 @@ import { inject } from '@angular/core';
 import { Subject, debounceTime, switchMap, takeUntil, EMPTY } from 'rxjs';
 import { Trip, TripWaypoint } from '@erbu-admin-web/shared/models';
 import { ReplayDiffService, DiffReport, DiffSegment } from './replay-diff.service';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 // ─── Color constants for canvas rendering ───────────
 const SEVERITY_COLORS: Record<string, string> = {
@@ -445,12 +446,7 @@ export class ReplayDiffTabPage implements AfterViewInit, OnDestroy {
   formatTimestamp(iso: string): string {
     if (!iso) return '--:--:--';
     try {
-      const d = new Date(iso);
-      return d.toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      });
+      return formatParis(iso, 'HH:mm:ss') ?? '--:--:--';
     } catch {
       return iso;
     }

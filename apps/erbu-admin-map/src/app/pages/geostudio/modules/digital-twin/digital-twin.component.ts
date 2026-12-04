@@ -25,6 +25,7 @@ import {
   TwinStatus,
   DivergenceLevel,
 } from './digital-twin.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -35,7 +36,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-digital-twin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './digital-twin.component.html',
   styleUrl: './digital-twin.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

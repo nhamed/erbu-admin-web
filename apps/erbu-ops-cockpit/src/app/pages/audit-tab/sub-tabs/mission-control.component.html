@@ -39,7 +39,7 @@
       </div>
       <div class="card-value">{{ s.activeScenariosCount }}</div>
       @if (s.lastRunAt) {
-        <div class="card-subtitle">Last run: {{ s.lastRunAt | date:'short' }}</div>
+        <div class="card-subtitle">Last run: {{ s.lastRunAt | parisDate:'short' }}</div>
       }
     </div>
 
@@ -113,7 +113,7 @@
               <div class="agent-name">{{ agent.name }}</div>
               <div class="agent-meta">
                 {{ agent.scenariosAssigned }} scenarios |
-                {{ agent.lastHeartbeat | date:'mediumTime' }}
+                {{ agent.lastHeartbeat | parisDate:'mediumTime' }}
               </div>
             </div>
           </div>

@@ -30,6 +30,7 @@ import {
 import { PaymentEventsComponent } from './tabs/payment-events.component';
 import { PaymentAuditComponent } from './tabs/payment-audit.component';
 import { DriverVirementsComponent } from './tabs/driver-virements.component';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 // ---------- ECharts dynamic import type ----------
 type EChartsInstance = {
@@ -43,6 +44,7 @@ type EChartsInstance = {
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatTabsModule,
     MatButtonModule,
     MatIconModule,
@@ -291,10 +293,7 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
     if (!this.volumeChart || data.length === 0) return;
 
     const timestamps = data.map((p) =>
-      new Date(p.timestamp).toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      formatParis(p.timestamp, 'HH:mm') ?? '',
     );
 
     this.volumeChart.setOption(
@@ -361,10 +360,7 @@ export class PaymentMonitorPage implements OnInit, OnDestroy {
     if (!this.failureChart || data.length === 0) return;
 
     const timestamps = data.map((p) =>
-      new Date(p.timestamp).toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      formatParis(p.timestamp, 'HH:mm') ?? '',
     );
 
     this.failureChart.setOption(

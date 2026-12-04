@@ -521,7 +521,7 @@
               <div class="event-item">
                 <div class="event-header">
                   <span class="event-name">{{ event.name }}</span>
-                  <span class="event-time cell-mono">{{ event.timestamp }}</span>
+                  <span class="event-time cell-mono">{{ event.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
                 @if (event.attributes.length > 0) {
                   <div class="event-attrs">

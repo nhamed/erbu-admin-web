@@ -23,6 +23,7 @@ import {
   RelationshipType,
   EntitySearchResult,
 } from './knowledge-graph.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 // ---------- Force-directed layout types ----------
 
@@ -61,7 +62,7 @@ const ENTITY_COLORS: Record<EntityType, string> = {
 @Component({
   selector: 'app-knowledge-graph',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './knowledge-graph.component.html',
   styleUrl: './knowledge-graph.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

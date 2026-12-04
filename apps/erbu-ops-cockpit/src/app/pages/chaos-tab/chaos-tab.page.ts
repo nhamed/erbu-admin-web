@@ -15,6 +15,7 @@ import {
   ChaosSeverity,
 } from '@erbu-admin-web/shared/models';
 import { ChaosService, ChaosExperimentFormData } from './chaos.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 interface ConfirmAction {
   title: string;
@@ -27,7 +28,7 @@ interface ConfirmAction {
 @Component({
   selector: 'ops-chaos-tab',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './chaos-tab.page.html',
   styleUrl: './chaos-tab.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
