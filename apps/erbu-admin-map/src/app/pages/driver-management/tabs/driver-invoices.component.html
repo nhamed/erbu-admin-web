@@ -32,7 +32,7 @@
               <td>
                 <span class="status-chip" [ngClass]="statusClass(inv.status)">{{ inv.status }}</span>
               </td>
-              <td>{{ inv.issuedAt | parisDate:'mediumDate' }}</td>
+              <td>{{ inv.issuedAt | date:'mediumDate' }}</td>
               <td>{{ inv.dueAt | parisDate:'mediumDate' }}</td>
               <td>
                 @if (inv.paidAt) {
