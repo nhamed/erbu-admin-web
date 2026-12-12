@@ -203,7 +203,7 @@
           <!-- Last Activity -->
           <div class="pipeline-meta">
             @if (pipeline.lastDocumentAt) {
-              <span class="meta-item">Last doc: {{ pipeline.lastDocumentAt }}</span>
+              <span class="meta-item">Last doc: {{ pipeline.lastDocumentAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
             }
             @if (pipeline.schedule) {
               <span class="meta-item">
@@ -250,7 +250,7 @@
                 @if (err.documentId) {
                   <span class="error-doc-id">Doc: {{ err.documentId }}</span>
                 }
-                <span class="error-time">{{ err.occurredAt }}</span>
+                <span class="error-time">{{ err.occurredAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             </div>
           } @empty {

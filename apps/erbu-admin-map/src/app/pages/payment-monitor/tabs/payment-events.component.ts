@@ -30,12 +30,14 @@ import {
   PaymentMonitorService,
   PaymentEventsFilter,
 } from '../payment-monitor.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-payment-events',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTableModule,
     MatButtonModule,

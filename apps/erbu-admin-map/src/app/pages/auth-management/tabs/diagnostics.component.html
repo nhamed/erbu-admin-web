@@ -50,7 +50,7 @@
           </span>
         </div>
         <p class="comp-message">{{ comp.message }}</p>
-        <span class="comp-checked">Last checked: {{ comp.lastCheckedAt }}</span>
+        <span class="comp-checked">Last checked: {{ comp.lastCheckedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
 
         @if (detailEntries(comp.details).length > 0) {
           <div class="comp-details">

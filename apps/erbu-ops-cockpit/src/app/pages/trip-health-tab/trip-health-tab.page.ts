@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   afterNextRender,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, formatNumber, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TripHealth, TripStatus } from '@erbu-admin-web/shared/models';
 
@@ -22,6 +22,7 @@ import {
   ServiceStatus,
   TripVolumePoint,
 } from './trip-health.service';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 // ---------- ECharts dynamic import type ----------
 type EChartsInstance = {
@@ -181,10 +182,7 @@ export class TripHealthTabPage implements OnInit, OnDestroy {
     if (!this.chart || data.length === 0) return;
 
     const timestamps = data.map((p) =>
-      new Date(p.timestamp).toLocaleTimeString('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      formatParis(p.timestamp, 'HH:mm') ?? '',
     );
 
     this.chart.setOption(
@@ -272,7 +270,7 @@ export class TripHealthTabPage implements OnInit, OnDestroy {
       case 'duration':
         return value.toFixed(1) + ' min';
       default:
-        return value.toLocaleString();
+        return formatNumber(value, 'en-US');
     }
   }
 

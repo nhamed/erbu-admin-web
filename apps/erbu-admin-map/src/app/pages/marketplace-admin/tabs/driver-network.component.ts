@@ -21,6 +21,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { DriverNetworkNode, SignalStrength } from '@erbu-admin-web/shared/models';
 import { MarketplaceService } from '../marketplace.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const AUTO_REFRESH_MS = 15_000;
 
@@ -29,6 +30,7 @@ const AUTO_REFRESH_MS = 15_000;
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

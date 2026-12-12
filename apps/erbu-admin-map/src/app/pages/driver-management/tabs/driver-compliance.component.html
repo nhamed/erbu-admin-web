@@ -13,10 +13,10 @@
 
     <div class="audit-info">
       @if (c.lastAuditAt) {
-        <span>Last audit: {{ c.lastAuditAt | date:'mediumDate' }}</span>
+        <span>Last audit: {{ c.lastAuditAt | parisDate:'mediumDate' }}</span>
       }
       @if (c.nextAuditDueAt) {
-        <span>Next audit due: {{ c.nextAuditDueAt | date:'mediumDate' }}</span>
+        <span>Next audit due: {{ c.nextAuditDueAt | parisDate:'mediumDate' }}</span>
       }
     </div>
 
@@ -35,12 +35,12 @@
               <span class="doc-name">{{ doc.name }}</span>
               <span class="doc-type">{{ doc.type }}</span>
               <span class="doc-dates">
-                Issued: {{ doc.issuedAt | date:'mediumDate' }} |
-                Expires: {{ doc.expiresAt | date:'mediumDate' }}
+                Issued: {{ doc.issuedAt | parisDate:'mediumDate' }} |
+                Expires: {{ doc.expiresAt | parisDate:'mediumDate' }}
               </span>
               @if (doc.reviewedBy) {
                 <span class="doc-reviewer">
-                  Reviewed by {{ doc.reviewedBy }} on {{ doc.reviewedAt | date:'medium' }}
+                  Reviewed by {{ doc.reviewedBy }} on {{ doc.reviewedAt | parisDate:'medium' }}
                 </span>
               }
               @if (doc.rejectionReason) {

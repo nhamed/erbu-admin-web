@@ -19,11 +19,12 @@ import {
   LiveNodeStatusChange,
   LiveIngestionProgress,
 } from './infrastructure.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-geostudio-infrastructure',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './infrastructure.component.html',
   styleUrl: './infrastructure.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -73,7 +74,7 @@ export class InfrastructureComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
         },

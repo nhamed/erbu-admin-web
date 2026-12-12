@@ -29,12 +29,14 @@ import {
   MarketplaceRider,
   MarketplaceStatus,
 } from './rider-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-rider-management',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

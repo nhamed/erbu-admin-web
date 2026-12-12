@@ -131,7 +131,7 @@
               </td>
               <td class="cell-mono">{{ m.featureCount }}</td>
               <td class="cell-mono">{{ m.trainingDataSize | number }}</td>
-              <td>{{ m.trainedAt ?? '--' }}</td>
+              <td>{{ (m.trainedAt | parisDate: 'yyyy-MM-dd HH:mm:ss') ?? '--' }}</td>
               <td>{{ m.createdBy }}</td>
               <td class="cell-actions">
                 @if (canTrain(m)) {
@@ -212,7 +212,7 @@
               </div>
               <div class="history-meta">
                 <span>{{ h.performedBy }}</span>
-                <span>{{ h.startedAt }}</span>
+                <span>{{ h.startedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 @if (h.durationSeconds !== null) {
                   <span class="cell-mono">{{ h.durationSeconds }}s</span>
                 }
@@ -234,7 +234,7 @@
     <div class="panel comparison-panel">
       <div class="panel-header">
         <h3>Model Comparison</h3>
-        <span class="header-badge">Generated {{ comp.generatedAt }}</span>
+        <span class="header-badge">Generated {{ comp.generatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
       </div>
       <div class="panel-body table-wrapper">
         <table class="data-table">

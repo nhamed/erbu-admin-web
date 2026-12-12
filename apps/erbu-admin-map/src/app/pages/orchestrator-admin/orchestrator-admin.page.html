@@ -138,7 +138,7 @@
               <!-- Created -->
               <ng-container matColumnDef="createdAt">
                 <th mat-header-cell *matHeaderCellDef>Created</th>
-                <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'yyyy-MM-dd HH:mm' }}</td>
+                <td mat-cell *matCellDef="let row">{{ row.createdAt | parisDate: 'yyyy-MM-dd HH:mm' }}</td>
               </ng-container>
 
               <!-- Duration -->
@@ -361,7 +361,7 @@
               <!-- Started At -->
               <ng-container matColumnDef="startedAt">
                 <th mat-header-cell *matHeaderCellDef>Started</th>
-                <td mat-cell *matCellDef="let row">{{ row.startedAt | date: 'yyyy-MM-dd HH:mm' }}</td>
+                <td mat-cell *matCellDef="let row">{{ row.startedAt | parisDate: 'yyyy-MM-dd HH:mm' }}</td>
               </ng-container>
 
               <!-- Actions -->
@@ -427,18 +427,18 @@
             </div>
             <div class="detail-item">
               <span class="detail-label">Created</span>
-              <span class="detail-value">{{ svc.selectedJob()!.createdAt | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+              <span class="detail-value">{{ svc.selectedJob()!.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
             </div>
             @if (svc.selectedJob()!.startedAt) {
               <div class="detail-item">
                 <span class="detail-label">Started</span>
-                <span class="detail-value">{{ svc.selectedJob()!.startedAt | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+                <span class="detail-value">{{ svc.selectedJob()!.startedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             }
             @if (svc.selectedJob()!.completedAt) {
               <div class="detail-item">
                 <span class="detail-label">Completed</span>
-                <span class="detail-value">{{ svc.selectedJob()!.completedAt | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+                <span class="detail-value">{{ svc.selectedJob()!.completedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
             }
             <div class="detail-item">
@@ -500,7 +500,7 @@
             <div class="log-viewer">
               @for (log of svc.selectedJob()!.logs; track trackByLogIndex($index)) {
                 <div class="log-entry" [class]="logLevelClass(log.level)">
-                  <span class="log-time">{{ log.timestamp | date: 'HH:mm:ss.SSS' }}</span>
+                  <span class="log-time">{{ log.timestamp | parisDate: 'HH:mm:ss.SSS' }}</span>
                   <span class="log-level">{{ log.level }}</span>
                   <span class="log-source">{{ log.source }}</span>
                   <span class="log-message">{{ log.message }}</span>
@@ -546,7 +546,7 @@
         @for (event of liveEventLog().slice(0, 10); track $index) {
           <div class="event-entry">
             <span class="event-type">{{ event.type }}</span>
-            <span class="event-time">{{ event.timestamp | date: 'HH:mm:ss' }}</span>
+            <span class="event-time">{{ event.timestamp | parisDate: 'HH:mm:ss' }}</span>
           </div>
         }
       </div>

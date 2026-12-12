@@ -228,11 +228,11 @@
                 </div>
                 <div class="inspector-field">
                   <span class="field-label">Created</span>
-                  <span class="field-value">{{ node.createdAt }}</span>
+                  <span class="field-value">{{ node.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
                 <div class="inspector-field">
                   <span class="field-label">Updated</span>
-                  <span class="field-value">{{ node.updatedAt }}</span>
+                  <span class="field-value">{{ node.updatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
               </div>
 
@@ -309,7 +309,7 @@
                 </div>
                 <div class="inspector-field">
                   <span class="field-label">Created</span>
-                  <span class="field-value">{{ edge.createdAt }}</span>
+                  <span class="field-value">{{ edge.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
               </div>
 
@@ -440,7 +440,7 @@
       @if (stats().lastUpdatedAt) {
         <div class="stats-footer">
           <span class="material-icons">schedule</span>
-          Last updated: {{ stats().lastUpdatedAt }}
+          Last updated: {{ stats().lastUpdatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
         </div>
       }
     </div>

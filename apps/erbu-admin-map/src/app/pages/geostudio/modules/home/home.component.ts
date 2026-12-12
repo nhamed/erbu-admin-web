@@ -21,6 +21,7 @@ import {
   of,
   tap,
 } from 'rxjs';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 // ---------- DTOs ----------
 
@@ -78,7 +79,7 @@ const API_BASE = '/api/admin/geo-search';
 @Component({
   selector: 'app-geostudio-home',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, ParisDatePipe, RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -45,12 +45,14 @@ import {
   ScreenCaptureResult,
   AppDeployRequest,
 } from './mobile.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-mobile-tab',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

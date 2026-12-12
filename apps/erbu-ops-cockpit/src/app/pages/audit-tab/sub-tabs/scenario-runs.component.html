@@ -58,7 +58,7 @@
           <div class="scenario-meta">
             <span>{{ scenario.steps.length }} steps</span>
             @if (scenario.executedAt) {
-              <span>Ran {{ scenario.executedAt | date:'short' }}</span>
+              <span>Ran {{ scenario.executedAt | parisDate:'short' }}</span>
             }
           </div>
           <button

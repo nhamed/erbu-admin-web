@@ -20,12 +20,14 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuditCaptureConfig, CaptureMode } from '@erbu-admin-web/shared/models';
 import { AuditService, UpdateCaptureConfigRequest } from '../audit.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-capture-modes',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatButtonModule,
     MatIconModule,

@@ -7,7 +7,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { CommonModule, DatePipe, DecimalPipe, SlicePipe } from '@angular/common';
+import { CommonModule, DecimalPipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -49,8 +49,10 @@ import {
   PipelineName,
   PipelineSessionConfig,
   PipelineFrameworkConfig,
+  SimulatorAuthMode,
   OrchestratorState,
 } from './pipelines-tab.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 // Register ECharts modules
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, CanvasRenderer]);
@@ -111,7 +113,7 @@ interface PipelineCardState {
   cfgDefaultBranch: string;
   cfgGatewayBaseUrl: string;
   cfgSimulatorMode: string;
-  cfgSimulatorAuthMode: string;
+  cfgSimulatorAuthMode: SimulatorAuthMode;
   cfgIntervalMinutes: number;
   cfgSshHost: string;
   cfgFilePath: string;
@@ -195,6 +197,7 @@ function buildDefaultCard(name: PipelineName): PipelineCardState {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTableModule,
     MatSortModule,
@@ -660,7 +663,7 @@ export class PipelinesTabPage implements OnInit, OnDestroy {
     };
     this.svc.saveFrameworkConfig(card.pipeline, config).subscribe(ok => {
       card.cfgStatus = ok
-        ? `Saved at ${new Date().toLocaleTimeString()}`
+        ? `Saved at ${formatParis(new Date(), 'HH:mm:ss')}`
         : 'Save failed (read-only or corrupted JSON).';
       this.pipelineCards.update(cards => [...cards]);
     });
@@ -771,7 +774,7 @@ export class PipelinesTabPage implements OnInit, OnDestroy {
     };
     this.svc.saveSessionConfig(config).subscribe(ok => {
       this.sessionStatus.set(ok
-        ? `.pipeline-session.json saved at ${new Date().toLocaleTimeString()} (agent=${this.sessionAgentProvider})`
+        ? `.pipeline-session.json saved at ${formatParis(new Date(), 'HH:mm:ss')} (agent=${this.sessionAgentProvider})`
         : 'Save failed.');
     });
   }

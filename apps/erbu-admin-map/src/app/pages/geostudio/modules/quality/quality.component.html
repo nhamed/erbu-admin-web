@@ -149,7 +149,7 @@
                 <td class="cell-mono" [class]="scoreClass(t.score)">{{ t.score | number:'1.2-2' }}</td>
                 <td class="cell-mono">{{ t.threshold | number:'1.2-2' }}</td>
                 <td class="cell-mono">{{ t.durationMs }}ms</td>
-                <td>{{ t.executedAt }}</td>
+                <td>{{ t.executedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
               </tr>
             } @empty {
               <tr>
@@ -178,7 +178,7 @@
                 <span class="alert-severity-dot"></span>
                 <span class="alert-metric">{{ alert.metricName }}</span>
                 <span class="alert-severity-label">{{ alert.severity }}</span>
-                <span class="alert-time">{{ alert.detectedAt }}</span>
+                <span class="alert-time">{{ alert.detectedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
               <p class="alert-message">{{ alert.description }}</p>
               <div class="alert-detail">
@@ -247,7 +247,7 @@
               </td>
               <td class="cell-mono">{{ r.sampleSize | number }}</td>
               <td class="cell-mono">{{ r.issues.length }}</td>
-              <td>{{ r.generatedAt }}</td>
+              <td>{{ r.generatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
               <td>{{ r.generatedBy }}</td>
             </tr>
           } @empty {

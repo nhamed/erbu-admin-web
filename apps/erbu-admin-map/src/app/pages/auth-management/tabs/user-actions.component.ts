@@ -14,11 +14,12 @@ import {
   UserCreateRequest,
   UserRole,
 } from '../auth-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-user-actions',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './user-actions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

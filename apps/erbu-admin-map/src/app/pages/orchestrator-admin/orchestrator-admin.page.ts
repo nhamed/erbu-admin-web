@@ -38,12 +38,14 @@ import {
   JobLogEntry,
   JobStep,
 } from './orchestrator.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-orchestrator-admin',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

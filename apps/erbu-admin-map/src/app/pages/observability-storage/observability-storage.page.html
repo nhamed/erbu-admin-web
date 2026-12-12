@@ -23,7 +23,7 @@
     <h2>Observability Storage</h2>
     <div class="header-right">
       @if (lastRefreshed(); as lr) {
-        <span class="last-refresh">Updated {{ lr | date: 'HH:mm:ss' }}</span>
+        <span class="last-refresh">Updated {{ lr | parisDate: 'HH:mm:ss' }}</span>
       }
       <button class="icon-btn" (click)="onRefresh()" [disabled]="loading()">
         <span class="material-icons" [class.spinning]="loading()">refresh</span>
@@ -175,7 +175,7 @@
                     <span class="status-dot" [class.enabled]="policy.isEnabled" [class.disabled]="!policy.isEnabled"></span>
                     {{ policy.isEnabled ? 'Active' : 'Disabled' }}
                   </td>
-                  <td>{{ policy.lastPurgedAt ? (policy.lastPurgedAt | date: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
+                  <td>{{ policy.lastPurgedAt ? (policy.lastPurgedAt | parisDate: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
                   <td>
                     <button class="btn btn-small" (click)="onToggleLogPolicy(policy)">
                       {{ policy.isEnabled ? 'Disable' : 'Enable' }}
@@ -243,7 +243,7 @@
           </div>
           @if (ms.lastCompactedAt) {
             <div class="last-compacted">
-              Last compacted: {{ ms.lastCompactedAt | date: 'yyyy-MM-dd HH:mm:ss' }}
+              Last compacted: {{ ms.lastCompactedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
             </div>
           }
         </div>
@@ -364,7 +364,7 @@
                     <span class="status-dot" [class.enabled]="schedule.isEnabled" [class.disabled]="!schedule.isEnabled"></span>
                     {{ schedule.isEnabled ? 'Active' : 'Disabled' }}
                   </td>
-                  <td>{{ schedule.lastRunAt ? (schedule.lastRunAt | date: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
+                  <td>{{ schedule.lastRunAt ? (schedule.lastRunAt | parisDate: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
                   <td>
                     <span class="run-status" [class]="statusClass(schedule.lastRunStatus)">
                       <span class="material-icons">{{ statusIcon(schedule.lastRunStatus) }}</span>
@@ -373,7 +373,7 @@
                   </td>
                   <td class="num">{{ schedule.lastRunDurationSeconds | number: '1.0-0' }}s</td>
                   <td class="num">{{ schedule.lastRunBytesFreedDisplay }}</td>
-                  <td>{{ schedule.nextRunAt ? (schedule.nextRunAt | date: 'yyyy-MM-dd HH:mm') : '--' }}</td>
+                  <td>{{ schedule.nextRunAt ? (schedule.nextRunAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}</td>
                   <td>
                     <span class="badge" [class.badge-on]="schedule.dryRun">
                       {{ schedule.dryRun ? 'Yes' : 'No' }}

@@ -28,7 +28,7 @@
     </div>
     <div class="header-right">
       @if (lastRefreshed(); as lr) {
-        <span class="last-refresh">Updated {{ lr | date: 'HH:mm:ss' }}</span>
+        <span class="last-refresh">Updated {{ lr | parisDate: 'HH:mm:ss' }}</span>
       }
       <button class="icon-btn" (click)="onRefresh()" [disabled]="loading()">
         <span class="material-icons" [class.spinning]="loading()">refresh</span>
@@ -153,8 +153,8 @@
                     <td class="num">{{ table.rowCount | number }}</td>
                     <td class="num">{{ table.sizeDisplay }}</td>
                     <td class="num">{{ table.indexCount }}</td>
-                    <td>{{ table.lastVacuumAt ? (table.lastVacuumAt | date: 'yyyy-MM-dd HH:mm') : '--' }}</td>
-                    <td>{{ table.lastAnalyzeAt ? (table.lastAnalyzeAt | date: 'yyyy-MM-dd HH:mm') : '--' }}</td>
+                    <td>{{ table.lastVacuumAt ? (table.lastVacuumAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}</td>
+                    <td>{{ table.lastAnalyzeAt ? (table.lastAnalyzeAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}</td>
                   </tr>
                 } @empty {
                   <tr>
@@ -322,9 +322,9 @@
                     <span class="status-dot" [class.enabled]="schedule.isEnabled" [class.disabled]="!schedule.isEnabled"></span>
                     {{ schedule.isEnabled ? 'Active' : 'Disabled' }}
                   </td>
-                  <td>{{ schedule.lastRunAt ? (schedule.lastRunAt | date: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
+                  <td>{{ schedule.lastRunAt ? (schedule.lastRunAt | parisDate: 'yyyy-MM-dd HH:mm') : 'Never' }}</td>
                   <td class="num">{{ schedule.lastRunRowsDeleted | number }}</td>
-                  <td>{{ schedule.nextRunAt ? (schedule.nextRunAt | date: 'yyyy-MM-dd HH:mm') : '--' }}</td>
+                  <td>{{ schedule.nextRunAt ? (schedule.nextRunAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}</td>
                   <td>
                     <button class="btn btn-small" (click)="onTogglePurge(schedule)">
                       {{ schedule.isEnabled ? 'Disable' : 'Enable' }}
@@ -379,7 +379,7 @@
               <div class="backup-stat">
                 <span class="stat-label">Last Backup</span>
                 <span class="stat-value">
-                  {{ backup.lastBackupAt ? (backup.lastBackupAt | date: 'yyyy-MM-dd HH:mm:ss') : 'Never' }}
+                  {{ backup.lastBackupAt ? (backup.lastBackupAt | parisDate: 'yyyy-MM-dd HH:mm:ss') : 'Never' }}
                 </span>
               </div>
               <div class="backup-stat">
@@ -401,7 +401,7 @@
               <div class="backup-stat">
                 <span class="stat-label">Next Scheduled</span>
                 <span class="stat-value">
-                  {{ backup.nextScheduledAt ? (backup.nextScheduledAt | date: 'yyyy-MM-dd HH:mm') : '--' }}
+                  {{ backup.nextScheduledAt ? (backup.nextScheduledAt | parisDate: 'yyyy-MM-dd HH:mm') : '--' }}
                 </span>
               </div>
             </div>

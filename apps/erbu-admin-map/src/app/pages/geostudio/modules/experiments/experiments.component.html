@@ -156,10 +156,10 @@
                   <p><strong>Treatment:</strong> {{ detail.experiment.treatmentGroup }}</p>
                   <p><strong>Created by:</strong> {{ detail.experiment.createdBy }}</p>
                   @if (detail.experiment.startedAt) {
-                    <p><strong>Started:</strong> {{ detail.experiment.startedAt }}</p>
+                    <p><strong>Started:</strong> {{ detail.experiment.startedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</p>
                   }
                   @if (detail.experiment.endedAt) {
-                    <p><strong>Ended:</strong> {{ detail.experiment.endedAt }}</p>
+                    <p><strong>Ended:</strong> {{ detail.experiment.endedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</p>
                   }
                   @if (detail.experiment.conclusion) {
                     <p><strong>Conclusion:</strong> {{ detail.experiment.conclusion }}</p>
@@ -242,7 +242,7 @@
                           <span class="timeline-action">{{ event.action }}</span>
                           <span class="timeline-desc">{{ event.description }}</span>
                           <span class="timeline-meta">
-                            {{ event.performedBy }} &middot; {{ event.performedAt }}
+                            {{ event.performedBy }} &middot; {{ event.performedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
                           </span>
                         </div>
                       </li>

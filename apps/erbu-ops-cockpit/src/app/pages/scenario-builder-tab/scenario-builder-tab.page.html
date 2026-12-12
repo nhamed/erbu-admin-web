@@ -136,7 +136,7 @@
           <ul>
             @for (log of runStatus()!.logs; track $index) {
               <li [class]="'log-' + log.level">
-                <span class="log-ts">{{ log.timestamp }}</span>
+                <span class="log-ts">{{ log.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 <span class="log-lvl">{{ log.level }}</span>
                 {{ log.message }}
               </li>

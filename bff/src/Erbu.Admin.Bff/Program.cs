@@ -1,6 +1,7 @@
 using Erbu.Admin.Bff.Auth;
 using Erbu.Admin.Bff.Hubs;
 using Erbu.Admin.Bff.Middleware;
+using Erbu.Admin.Bff.Security;
 using Erbu.Admin.Bff.Transforms;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -8,11 +9,7 @@ using Yarp.ReverseProxy.Transforms.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// DEV-SEC-SECRETS-HYGIENE-AUDIT-1118-001 — a development bypass secret is refused at startup, whatever the environment: the bypass
-// is removed, a leftover key must fail loudly instead of being silently ignored.
-if (!string.IsNullOrEmpty(builder.Configuration["Auth:DevSecret"]))
-    throw new InvalidOperationException(
-        "Auth:DevSecret est configuré : le contournement d'authentification de développement est supprimé — retirez cette clé (connexion réelle obligatoire).");
+ForbiddenDevelopmentAuthenticationConfigurationGuard.ThrowIfConfigured(builder.Configuration);
 
 // ---- Auth: OIDC JWT from EdgeGateway / AuthIdentityService ----
 var authSection = builder.Configuration.GetSection("Auth");
@@ -113,3 +110,5 @@ app.MapFallbackToFile("/cockpit/{**slug}", "cockpit/index.html");
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
+public partial class Program;

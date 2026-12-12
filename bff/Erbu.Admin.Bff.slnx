@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Erbu.Admin.Bff/Erbu.Admin.Bff.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Erbu.Admin.Bff.Tests/Erbu.Admin.Bff.Tests.csproj" />
+  </Folder>
 </Solution>

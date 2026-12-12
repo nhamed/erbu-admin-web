@@ -36,7 +36,7 @@
     </div>
     <div class="header-right">
       @if (lastRefreshed(); as lr) {
-        <span class="last-refresh">Updated {{ lr | date: 'HH:mm:ss' }}</span>
+        <span class="last-refresh">Updated {{ lr | parisDate: 'HH:mm:ss' }}</span>
       }
       <button class="icon-btn" (click)="onRefresh()" [disabled]="loading() || objectsLoading()">
         <span class="material-icons" [class.spinning]="loading() || objectsLoading()">refresh</span>
@@ -195,7 +195,7 @@
                   <span class="obj-name">{{ fileName(file.name) }}</span>
                   <div class="obj-meta">
                     <span>{{ file.sizeDisplay }}</span>
-                    <span>{{ file.lastModified | date: 'yyyy-MM-dd HH:mm' }}</span>
+                    <span>{{ file.lastModified | parisDate: 'yyyy-MM-dd HH:mm' }}</span>
                     <span class="content-type">{{ file.contentType }}</span>
                   </div>
                 </div>
@@ -252,7 +252,7 @@
               </div>
               <div class="meta-row">
                 <span class="meta-label">Last Modified</span>
-                <span class="meta-value">{{ obj.lastModified | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+                <span class="meta-value">{{ obj.lastModified | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">ETag</span>

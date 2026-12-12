@@ -318,7 +318,7 @@
                   </td>
                   <td class="cell-mono cell-truncate" [title]="deploy.image">{{ deploy.image }}</td>
                   <td class="cell-mono">{{ deploy.port }}</td>
-                  <td>{{ deploy.startedAt }}</td>
+                  <td>{{ deploy.startedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   <td>
                     <div class="action-btns">
                       <button
@@ -397,7 +397,7 @@
                   <td>{{ alert.message }}</td>
                   <td class="cell-mono">{{ alert.currentValue.toFixed(1) }}</td>
                   <td class="cell-mono">{{ alert.threshold.toFixed(1) }}</td>
-                  <td>{{ alert.triggeredAt }}</td>
+                  <td>{{ alert.triggeredAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   <td>
                     @if (!alert.acknowledged) {
                       <button

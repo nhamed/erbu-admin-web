@@ -13,12 +13,14 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
 import { SmokeStatus } from '@erbu-admin-web/shared/models';
 import { CoverageImpact, E2ERegression } from '../e2e.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-e2e-audit-section',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatCardModule,
     MatIconModule,
     MatTableModule,

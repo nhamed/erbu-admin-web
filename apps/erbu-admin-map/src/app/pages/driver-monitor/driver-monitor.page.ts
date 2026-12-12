@@ -22,6 +22,7 @@ import {
   GpsQuality,
   AlertSeverity,
 } from './driver-monitor.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -32,7 +33,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-driver-monitor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './driver-monitor.page.html',
   styleUrl: './driver-monitor.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -85,7 +86,7 @@ export class DriverMonitorPage implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
         },

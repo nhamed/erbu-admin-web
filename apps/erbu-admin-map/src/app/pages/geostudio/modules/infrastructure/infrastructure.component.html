@@ -276,7 +276,7 @@
                 </div>
                 <div class="detail-row">
                   <span class="dl">Last Seen</span>
-                  <span class="dv">{{ node.lastSeen }}</span>
+                  <span class="dv">{{ node.lastSeen | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                 </div>
               </div>
             }
@@ -310,7 +310,7 @@
                 </span>
                 <span class="event-reason">{{ change.reason }}</span>
               </div>
-              <span class="event-time">{{ change.timestamp }}</span>
+              <span class="event-time">{{ change.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
             </div>
           }
         </div>

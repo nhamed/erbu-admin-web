@@ -23,13 +23,14 @@ import {
   TripStats,
   TripTimelineEvent,
 } from './trip-management.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type ActiveView = 'list' | 'detail' | 'replay';
 
 @Component({
   selector: 'app-trip-management',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './trip-management.page.html',
   styleUrl: './trip-management.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -347,8 +348,8 @@ export class TripManagementPage implements OnInit, OnDestroy {
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 86400 * 1000);
     this.svc
       .fetchTripStats(
-        thirtyDaysAgo.toISOString().split('T')[0],
-        now.toISOString().split('T')[0],
+        formatParis(thirtyDaysAgo, 'yyyy-MM-dd'),
+        formatParis(now, 'yyyy-MM-dd'),
       )
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -406,7 +407,7 @@ export class TripManagementPage implements OnInit, OnDestroy {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `trips-export-${new Date().toISOString().split('T')[0]}.csv`;
+          a.download = `trips-export-${formatParis(new Date(), 'yyyy-MM-dd')}.csv`;
           a.click();
           URL.revokeObjectURL(url);
         },

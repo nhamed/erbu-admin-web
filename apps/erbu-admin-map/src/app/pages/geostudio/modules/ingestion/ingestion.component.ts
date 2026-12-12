@@ -19,11 +19,12 @@ import {
   PipelineErrorLog,
   PipelineConfig,
 } from './ingestion.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-geostudio-ingestion',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './ingestion.component.html',
   styleUrl: './ingestion.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -78,7 +79,7 @@ export class IngestionComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
         },

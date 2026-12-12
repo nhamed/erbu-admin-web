@@ -18,11 +18,12 @@ import {
   FaultType,
 } from './chaos.service';
 import { ChaosFault } from '@erbu-admin-web/shared/models';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-chaos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './chaos.component.html',
   styleUrl: './chaos.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -109,7 +110,7 @@ export class ChaosComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
         },

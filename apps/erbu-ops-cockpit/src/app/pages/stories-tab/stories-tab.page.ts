@@ -37,6 +37,7 @@ import {
   StoryPriority,
 } from '@erbu-admin-web/shared/models';
 import { StoriesService } from './stories-tab.service';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 interface KanbanColumn {
   status: StoryStatus;
@@ -391,7 +392,7 @@ export class StoriesTabPage implements OnInit {
           const url = URL.createObjectURL(blob);
           const anchor = document.createElement('a');
           anchor.href = url;
-          anchor.download = `stories-export-${new Date().toISOString().slice(0, 10)}.json`;
+          anchor.download = `stories-export-${formatParis(new Date(), 'yyyy-MM-dd')}.json`;
           anchor.click();
           URL.revokeObjectURL(url);
           this.snackBar.open('Stories exported', 'OK', { duration: 3000 });
@@ -495,12 +496,7 @@ export class StoriesTabPage implements OnInit {
 
   formatDate(iso: string | null): string {
     if (!iso) return '--';
-    const d = new Date(iso);
-    return d.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    });
+    return formatParis(iso, 'MMM d, y') ?? '--';
   }
 
   /** Simple markdown-to-html: headers, bold, italic, code, line breaks. */

@@ -20,6 +20,7 @@ import {
   QueryVolumePoint,
   HistorySortField,
 } from './history.service';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 type EChartsInstance = {
   setOption(option: unknown, notMerge?: boolean): void;
@@ -30,7 +31,7 @@ type EChartsInstance = {
 @Component({
   selector: 'app-history',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './history.component.html',
   styleUrl: './history.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -151,7 +152,7 @@ export class HistoryComponent implements OnInit, OnDestroy {
     const data = this.volumeData();
     if (data.length === 0) return;
 
-    const timestamps = data.map((d) => d.timestamp);
+    const timestamps = data.map((d) => formatParis(d.timestamp, 'MM-dd HH:mm') ?? '');
     const counts = data.map((d) => d.count);
     const latencies = data.map((d) => d.avgLatencyMs);
     const errors = data.map((d) => d.errorCount);

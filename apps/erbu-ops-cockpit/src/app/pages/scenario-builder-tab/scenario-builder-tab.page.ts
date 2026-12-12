@@ -24,6 +24,7 @@ import {
   ScenarioRunStatus,
 } from './scenario.service';
 import { Subscription, interval, switchMap, takeWhile } from 'rxjs';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 // ---------- Helper to generate unique IDs ----------
 let _idCounter = 0;
@@ -34,7 +35,7 @@ function nextId(prefix: string): string {
 @Component({
   selector: 'app-scenario-builder-tab',
   standalone: true,
-  imports: [CommonModule, FormsModule, DagCanvasComponent],
+  imports: [CommonModule, ParisDatePipe, FormsModule, DagCanvasComponent],
   templateUrl: './scenario-builder-tab.page.html',
   styleUrl: './scenario-builder-tab.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

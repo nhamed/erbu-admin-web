@@ -8,11 +8,12 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfigService, ConfigSchema, SchemaStatus } from '../config.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-config-schemas-tab',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './schemas-tab.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

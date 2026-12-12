@@ -16,11 +16,12 @@ import {
   BanReason,
   BanStatus,
 } from '../auth-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-bans-management',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './bans-management.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

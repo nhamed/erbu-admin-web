@@ -15,12 +15,14 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { DriverManagementService, Invoice, InvoiceStatus } from '../driver-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-driver-invoices',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatIconModule,
     MatProgressSpinnerModule,
     MatPaginatorModule,

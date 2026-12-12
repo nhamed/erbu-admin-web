@@ -148,9 +148,9 @@
                   </td>
                   <td>
                     @if (rule.validFrom) {
-                      {{ rule.validFrom }}
+                      {{ rule.validFrom | parisDate: 'yyyy-MM-dd HH:mm' }}
                       @if (rule.validUntil) {
-                        - {{ rule.validUntil }}
+                        - {{ rule.validUntil | parisDate: 'yyyy-MM-dd HH:mm' }}
                       }
                     } @else {
                       Indefinite

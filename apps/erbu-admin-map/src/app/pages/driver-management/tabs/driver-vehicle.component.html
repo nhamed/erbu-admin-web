@@ -60,7 +60,7 @@
         <div class="info-row">
           <span class="label">Registration</span>
           <span class="value" [ngClass]="expiryClass(v.registrationExpiry)">
-            {{ v.registrationExpiry | date:'mediumDate' }}
+            {{ v.registrationExpiry | parisDate:'mediumDate' }}
             @if (isExpired(v.registrationExpiry)) {
               <mat-icon class="expiry-icon">error</mat-icon>
             } @else if (isExpiringSoon(v.registrationExpiry)) {
@@ -71,7 +71,7 @@
         <div class="info-row">
           <span class="label">Insurance</span>
           <span class="value" [ngClass]="expiryClass(v.insuranceExpiry)">
-            {{ v.insuranceExpiry | date:'mediumDate' }}
+            {{ v.insuranceExpiry | parisDate:'mediumDate' }}
             @if (isExpired(v.insuranceExpiry)) {
               <mat-icon class="expiry-icon">error</mat-icon>
             } @else if (isExpiringSoon(v.insuranceExpiry)) {
@@ -82,7 +82,7 @@
         <div class="info-row">
           <span class="label">Inspection</span>
           <span class="value" [ngClass]="expiryClass(v.inspectionExpiry)">
-            {{ v.inspectionExpiry | date:'mediumDate' }}
+            {{ v.inspectionExpiry | parisDate:'mediumDate' }}
             @if (isExpired(v.inspectionExpiry)) {
               <mat-icon class="expiry-icon">error</mat-icon>
             } @else if (isExpiringSoon(v.inspectionExpiry)) {
@@ -107,7 +107,7 @@
                   <span class="doc-name">{{ doc.name }}</span>
                   <span class="doc-type">{{ doc.type }}</span>
                   <span class="doc-date" [ngClass]="expiryClass(doc.expiresAt)">
-                    Expires: {{ doc.expiresAt | date:'mediumDate' }}
+                    Expires: {{ doc.expiresAt | parisDate:'mediumDate' }}
                   </span>
                 </div>
                 <div class="doc-status">

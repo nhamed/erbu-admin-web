@@ -17,11 +17,12 @@ import {
   FieldMapping,
   SampleDocument,
 } from './collections.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-collections',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './collections.component.html',
   styleUrl: './collections.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

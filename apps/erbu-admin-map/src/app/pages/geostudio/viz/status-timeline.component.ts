@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { formatParis } from '@erbu-admin-web/shared/ui';
 
 // ---------- Types ----------
 
@@ -65,7 +66,7 @@ export class StatusTimelineComponent {
       if (diffMs < 60000) return 'just now';
       if (diffMs < 3600000) return `${Math.floor(diffMs / 60000)}m ago`;
       if (diffMs < 86400000) return `${Math.floor(diffMs / 3600000)}h ago`;
-      return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return formatParis(ts, 'MMM d, HH:mm') ?? ts;
     } catch {
       return ts;
     }

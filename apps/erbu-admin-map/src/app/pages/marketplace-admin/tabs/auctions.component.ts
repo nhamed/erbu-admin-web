@@ -31,6 +31,7 @@ import {
   ActiveAuction,
   AuctionStatus,
 } from '../marketplace.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const AUTO_REFRESH_MS = 10_000;
 
@@ -39,6 +40,7 @@ const AUTO_REFRESH_MS = 10_000;
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

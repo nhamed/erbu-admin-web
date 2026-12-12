@@ -21,12 +21,14 @@ import {
   WalletTransaction,
   WalletTransactionType,
 } from '../driver-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-driver-wallet',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatIconModule,
     MatButtonModule,
     MatProgressSpinnerModule,

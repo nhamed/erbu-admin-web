@@ -181,7 +181,7 @@
                 <td>{{ trip.vehicleType }}</td>
                 <td class="cell-truncate" [title]="trip.pickupAddress">{{ trip.pickupAddress }}</td>
                 <td class="cell-truncate" [title]="trip.dropoffAddress">{{ trip.dropoffAddress }}</td>
-                <td>{{ trip.requestedAt }}</td>
+                <td>{{ trip.requestedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                 <td class="cell-mono">
                   {{ trip.durationMinutes !== null ? trip.durationMinutes + ' min' : '--' }}
                 </td>
@@ -391,7 +391,7 @@
                 <div class="timeline-content">
                   <div class="timeline-header">
                     <span class="timeline-event">{{ event.event }}</span>
-                    <span class="timeline-time">{{ event.timestamp }}</span>
+                    <span class="timeline-time">{{ event.timestamp | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                   </div>
                   <p class="timeline-desc">{{ event.description }}</p>
                   <span class="timeline-actor">{{ event.actor }}</span>

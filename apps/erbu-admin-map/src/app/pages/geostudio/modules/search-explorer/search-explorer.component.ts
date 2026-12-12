@@ -22,11 +22,12 @@ import {
   SavedQuery,
   QuerySyntax,
 } from './search-explorer.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-search-explorer',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './search-explorer.component.html',
   styleUrl: './search-explorer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

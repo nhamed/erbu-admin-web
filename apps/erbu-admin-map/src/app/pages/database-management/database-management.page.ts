@@ -15,13 +15,14 @@ import {
   PgPurgeSchedule,
 } from './database.service';
 import { DevToolsService } from '@erbu-admin-web/shared/data-access';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const AUTO_REFRESH_MS = 30_000;
 
 @Component({
   selector: 'app-database-management',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './database-management.page.html',
   styleUrl: './database-management.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

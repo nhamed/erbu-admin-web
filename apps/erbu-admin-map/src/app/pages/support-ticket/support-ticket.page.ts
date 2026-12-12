@@ -29,12 +29,14 @@ import {
   TicketPriority,
   TicketTimelineEntry,
 } from './support-ticket.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-support-ticket',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatCardModule,
     MatTableModule,

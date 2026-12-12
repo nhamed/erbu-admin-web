@@ -43,9 +43,9 @@
               </div>
             </div>
             <div class="tariff-dates">
-              <span>Effective from: {{ t.effectiveFrom | date:'mediumDate' }}</span>
+              <span>Effective from: {{ t.effectiveFrom | parisDate:'mediumDate' }}</span>
               @if (t.effectiveTo) {
-                <span>Until: {{ t.effectiveTo | date:'mediumDate' }}</span>
+                <span>Until: {{ t.effectiveTo | parisDate:'mediumDate' }}</span>
               }
             </div>
           </div>

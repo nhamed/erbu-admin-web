@@ -38,12 +38,14 @@ import { ReservationsComponent } from './tabs/reservations.component';
 import { DemandLiquidityComponent } from './tabs/demand-liquidity.component';
 import { AuctionsComponent } from './tabs/auctions.component';
 import { AlarmEngineComponent } from './tabs/alarm-engine.component';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-marketplace-admin',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTabsModule,
     MatCardModule,

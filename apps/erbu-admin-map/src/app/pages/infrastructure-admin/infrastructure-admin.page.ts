@@ -22,13 +22,14 @@ import {
   NetworkTopology,
   SshCommandResult,
 } from './infrastructure.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 type ActiveTab = 'nodes' | 'deployments' | 'alerts' | 'topology' | 'ssh';
 
 @Component({
   selector: 'app-infrastructure-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './infrastructure-admin.page.html',
   styleUrl: './infrastructure-admin.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

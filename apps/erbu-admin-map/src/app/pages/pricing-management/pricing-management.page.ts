@@ -23,6 +23,7 @@ import {
   PricingZone,
   PricingSimulation,
 } from './pricing.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 type ActiveTab = 'rules' | 'surge' | 'zones' | 'ab-tests' | 'simulator';
 
@@ -47,7 +48,7 @@ const EMPTY_FORM: PricingRuleFormData = {
 @Component({
   selector: 'app-pricing-management',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './pricing-management.page.html',
   styleUrl: './pricing-management.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

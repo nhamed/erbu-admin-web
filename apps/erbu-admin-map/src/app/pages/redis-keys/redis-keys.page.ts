@@ -16,13 +16,14 @@ import {
   RedisSortedSetEntry,
 } from './redis.service';
 import { DevToolsService, RedisKeyInfo } from '@erbu-admin-web/shared/data-access';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 const AUTO_REFRESH_MS = 30_000;
 
 @Component({
   selector: 'app-redis-keys',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ParisDatePipe, FormsModule],
   templateUrl: './redis-keys.page.html',
   styleUrl: './redis-keys.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

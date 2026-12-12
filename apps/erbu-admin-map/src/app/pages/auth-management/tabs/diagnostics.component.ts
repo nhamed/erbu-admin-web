@@ -12,11 +12,12 @@ import {
   AuthDiagnostic,
   DiagnosticLevel,
 } from '../auth-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-diagnostics',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ParisDatePipe],
   templateUrl: './diagnostics.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

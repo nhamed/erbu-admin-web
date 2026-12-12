@@ -128,7 +128,7 @@
         <ng-container matColumnDef="lastPingAt">
           <th mat-header-cell *matHeaderCellDef>Last Ping</th>
           <td mat-cell *matCellDef="let row">
-            {{ row.lastPingAt | date: 'HH:mm:ss' }}
+            {{ row.lastPingAt | parisDate: 'HH:mm:ss' }}
           </td>
         </ng-container>
 

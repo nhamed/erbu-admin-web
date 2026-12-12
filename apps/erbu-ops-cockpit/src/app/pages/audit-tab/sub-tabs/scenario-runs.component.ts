@@ -23,12 +23,14 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { AuditScenario, AuditStatus } from '@erbu-admin-web/shared/models';
 import { AuditService } from '../audit.service';
 import { JsonViewerDialogComponent, JsonViewerDialogData } from '../json-viewer-dialog.component';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-scenario-runs',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     MatTableModule,
     MatButtonModule,

@@ -264,7 +264,7 @@
           <div class="card-footer">
             <span class="last-run">
               @if (experiment.startedAt) {
-                Last run: {{ experiment.startedAt | date:'medium' }}
+                Last run: {{ experiment.startedAt | parisDate:'medium' }}
               } @else {
                 Never run
               }
@@ -363,17 +363,17 @@
 
             @if (selected.scheduledAt) {
               <dt>Scheduled At</dt>
-              <dd>{{ selected.scheduledAt | date:'medium' }}</dd>
+              <dd>{{ selected.scheduledAt | parisDate:'medium' }}</dd>
             }
 
             @if (selected.startedAt) {
               <dt>Started At</dt>
-              <dd>{{ selected.startedAt | date:'medium' }}</dd>
+              <dd>{{ selected.startedAt | parisDate:'medium' }}</dd>
             }
 
             @if (selected.endedAt) {
               <dt>Ended At</dt>
-              <dd>{{ selected.endedAt | date:'medium' }}</dd>
+              <dd>{{ selected.endedAt | parisDate:'medium' }}</dd>
             }
           </dl>
         </div>

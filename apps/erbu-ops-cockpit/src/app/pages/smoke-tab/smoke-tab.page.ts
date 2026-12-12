@@ -14,7 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import { StatusPillComponent, KpiCardComponent } from '@erbu-admin-web/shared/ui';
+import { StatusPillComponent, KpiCardComponent, ParisDatePipe } from '@erbu-admin-web/shared/ui';
 import { SmokeResult, SmokeStatus } from '@erbu-admin-web/shared/models';
 import { SmokeTabService } from './smoke-tab.service';
 
@@ -25,6 +25,7 @@ const AUTO_REFRESH_MS = 30_000;
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatCardModule,
     MatTableModule,
     MatButtonModule,

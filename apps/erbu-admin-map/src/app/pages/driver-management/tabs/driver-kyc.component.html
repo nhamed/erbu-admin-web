@@ -51,10 +51,10 @@
 
     <div class="kyc-dates">
       @if (k.submittedAt) {
-        <span>Submitted: {{ k.submittedAt | date:'medium' }}</span>
+        <span>Submitted: {{ k.submittedAt | parisDate:'medium' }}</span>
       }
       @if (k.reviewedAt) {
-        <span>Reviewed: {{ k.reviewedAt | date:'medium' }} by {{ k.reviewedBy }}</span>
+        <span>Reviewed: {{ k.reviewedAt | parisDate:'medium' }} by {{ k.reviewedBy }}</span>
       }
     </div>
 
@@ -74,9 +74,9 @@
             <div class="doc-info">
               <span class="doc-name">{{ doc.name }}</span>
               <span class="doc-type">{{ doc.type }}</span>
-              <span class="doc-date">Uploaded: {{ doc.uploadedAt | date:'medium' }}</span>
+              <span class="doc-date">Uploaded: {{ doc.uploadedAt | parisDate:'medium' }}</span>
               @if (doc.reviewedAt) {
-                <span class="doc-date">Reviewed: {{ doc.reviewedAt | date:'medium' }}</span>
+                <span class="doc-date">Reviewed: {{ doc.reviewedAt | parisDate:'medium' }}</span>
               }
               @if (doc.rejectionReason) {
                 <span class="doc-rejection">Reason: {{ doc.rejectionReason }}</span>

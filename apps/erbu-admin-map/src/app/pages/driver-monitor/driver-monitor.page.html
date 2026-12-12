@@ -107,7 +107,7 @@
                 <span class="alert-severity-dot"></span>
                 <span class="alert-driver">{{ alert.driverName }}</span>
                 <span class="alert-zone">{{ alert.zone }}</span>
-                <span class="alert-time">{{ alert.createdAt }}</span>
+                <span class="alert-time">{{ alert.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
               </div>
               <p class="alert-message">{{ alert.message }}</p>
               @if (!alert.acknowledged) {
@@ -155,7 +155,7 @@
                 <span class="gps-pill" [class]="gpsClass(d.gpsQuality)">{{ d.gpsQuality }}</span>
               </td>
               <td class="cell-mono">{{ d.speed.toFixed(1) }} km/h</td>
-              <td>{{ d.lastUpdatedAt }}</td>
+              <td>{{ d.lastUpdatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
               <td class="cell-mono">{{ d.currentTripId ?? '--' }}</td>
             </tr>
           } @empty {

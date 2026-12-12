@@ -29,6 +29,7 @@ import { PlannerService, LocationSuggestion, TripTwinResult } from './planner-ta
 
 import * as maplibregl from 'maplibre-gl';
 import polyline from '@mapbox/polyline';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 // ── Twin comparison row for the mat-table ────────────────────────────────
 
@@ -48,6 +49,7 @@ interface TwinComparisonRow {
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     ReactiveFormsModule,
     MatAutocompleteModule,
     MatButtonModule,
@@ -398,10 +400,7 @@ export class PlannerTabPage implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private defaultDeparture(): string {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() + 30);
-    // Format for datetime-local input: "YYYY-MM-DDTHH:mm"
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    // datetime-local value "YYYY-MM-DDTHH:mm": now + 30 min on the Paris wall-clock.
+    return formatParis(Date.now() + 30 * 60_000, "yyyy-MM-dd'T'HH:mm");
   }
 }

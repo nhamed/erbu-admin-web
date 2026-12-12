@@ -16,12 +16,14 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { DriverManagementService, Payout, PayoutStatus } from '../driver-management.service';
+import { ParisDatePipe } from '@erbu-admin-web/shared/ui';
 
 @Component({
   selector: 'app-driver-payouts',
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     MatIconModule,
     MatButtonModule,
     MatProgressSpinnerModule,

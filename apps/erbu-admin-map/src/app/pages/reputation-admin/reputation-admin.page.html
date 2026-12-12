@@ -138,7 +138,7 @@
                         <span class="material-icons flag-icon">flag</span>
                       }
                     </td>
-                    <td class="cell-mono">{{ s.lastUpdatedAt }}</td>
+                    <td class="cell-mono">{{ s.lastUpdatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   </tr>
                 } @empty {
                   <tr>
@@ -279,7 +279,7 @@
                     <span class="status-pill" [class]="alertStatusClass(alert.status)">{{ alert.status }}</span>
                   </td>
                   <td class="cell-description">{{ alert.description }}</td>
-                  <td class="cell-mono">{{ alert.detectedAt }}</td>
+                  <td class="cell-mono">{{ alert.detectedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</td>
                   <td>{{ alert.assignedTo ?? '--' }}</td>
                   <td>
                     <div class="action-group">

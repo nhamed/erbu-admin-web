@@ -24,6 +24,7 @@ import {
 import { FlagsTabComponent } from './tabs/flags-tab.component';
 import { SloTabComponent } from './tabs/slo-tab.component';
 import { SchemasTabComponent } from './tabs/schemas-tab.component';
+import { ParisDatePipe, formatParis } from '@erbu-admin-web/shared/ui';
 
 export type ConfigTab = 'flags' | 'slos' | 'capabilities' | 'schemas' | 'overrides' | 'adrs';
 
@@ -32,6 +33,7 @@ export type ConfigTab = 'flags' | 'slos' | 'capabilities' | 'schemas' | 'overrid
   standalone: true,
   imports: [
     CommonModule,
+    ParisDatePipe,
     FormsModule,
     FlagsTabComponent,
     SloTabComponent,
@@ -116,7 +118,7 @@ export class ConfigComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
-          this.lastUpdated.set(new Date().toLocaleTimeString());
+          this.lastUpdated.set(formatParis(new Date(), 'HH:mm:ss'));
           this.loading.set(false);
           this.error.set(null);
         },

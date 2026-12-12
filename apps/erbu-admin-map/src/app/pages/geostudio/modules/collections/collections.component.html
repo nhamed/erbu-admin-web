@@ -324,7 +324,7 @@
               @if (detail.stats.lastDocumentAt) {
                 <div class="stat-footer">
                   <span class="material-icons">schedule</span>
-                  Last document indexed: {{ detail.stats.lastDocumentAt }}
+                  Last document indexed: {{ detail.stats.lastDocumentAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}
                 </div>
               }
 
@@ -379,7 +379,7 @@
                       @if (doc.score !== null) {
                         <span class="doc-score">score: {{ doc.score.toFixed(4) }}</span>
                       }
-                      <span class="doc-time">{{ doc.indexedAt }}</span>
+                      <span class="doc-time">{{ doc.indexedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
                     </div>
                     @if (expandedDocId() === doc.id) {
                       <pre class="doc-body">{{ formatDocFields(doc.fields) }}</pre>
@@ -400,11 +400,11 @@
             </div>
             <div class="meta-row">
               <span class="meta-label">Created</span>
-              <span class="meta-value">{{ detail.collection.createdAt }}</span>
+              <span class="meta-value">{{ detail.collection.createdAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
             </div>
             <div class="meta-row">
               <span class="meta-label">Updated</span>
-              <span class="meta-value">{{ detail.collection.updatedAt }}</span>
+              <span class="meta-value">{{ detail.collection.updatedAt | parisDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
             </div>
           </div>
         </div>
